@@ -219,8 +219,7 @@
   .hs-right{display:flex;align-items:center;gap:12px}
   .phead-r{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .pcount{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .peek>*{animation:peek 1.3s var(--rise) 2}
-  @keyframes peek{45%{transform:translateX(-80px)}}
+  
   .certs>*{scroll-snap-align:start}
   .certs.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
   .certs.drag *{pointer-events:none}
@@ -711,6 +710,53 @@
     .about .stat span{font-size:12.5px}
   }
   .about .body p{text-indent:2ch}
+  /* daftar skill tanpa persen */
+  #bars{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+  .sk{display:flex;align-items:center;padding:12px 14px;border:1px solid var(--rim);border-radius:14px;background:rgba(255,255,255,.04);font-size:14.5px;font-weight:600;line-height:1.3}
+  .sk:nth-child(-n+3){grid-column:1/-1;border-color:var(--rim2)}
+  @media (max-width:760px){#bars{gap:6px}.sk{padding:8px 10px;font-size:12.5px;border-radius:11px}}
+  /* ===== SAMBUTAN FULL SCREEN ===== */
+  .intro{position:fixed;inset:0;z-index:200;overflow:hidden;cursor:pointer}
+  .intro .bg{position:absolute;inset:0;background:#030405;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,50% calc(42% - var(--buka)),calc(50% + var(--buka)) 42%,50% calc(42% + var(--buka)),calc(50% - var(--buka)) 42%,50% calc(42% - var(--buka)));animation:inOpen 1.2s cubic-bezier(.7,0,.3,1) 2.8s forwards}
+  .intro svg{position:absolute;left:50%;top:42%;width:min(42vh,380px);aspect-ratio:1;translate:-50% -50%;overflow:visible;animation:inMove 1.2s cubic-bezier(.7,0,.3,1) 2.8s forwards}
+  .intro .a{--tx:-150vmax}.intro .b{--tx:150vmax}
+  .intro polygon{fill:#a6a6a6;opacity:0;animation:inPiece .9s cubic-bezier(.2,.8,.2,1) .15s forwards}
+  .intro .a polygon{--fx:-520px;--fy:520px}.intro .b polygon{--fx:520px;--fy:-520px}
+  .intro .say{position:absolute;left:0;right:0;top:calc(42% + min(25vh,225px));text-align:center;font-size:clamp(28px,5.4vh,54px);font-weight:600;color:#9aa0a9;animation:inGone .3s linear 2.5s forwards}
+  .intro .say span,.intro .say b{display:inline-block;opacity:0;animation:inUp .6s ease 1.15s forwards}
+  .intro .say b{color:#fff;font-weight:800;animation:inUp .6s ease 1.45s forwards,inGlow 1s ease 1.55s forwards}
+  @property --buka{syntax:"<length>";inherits:false;initial-value:0px}
+  @keyframes inOpen{to{--buka:150vmax}}
+  @keyframes inMove{to{transform:translateX(var(--tx))}}
+  @keyframes inPiece{from{opacity:0;transform:translate(var(--fx),var(--fy))}to{opacity:1;transform:none}}
+  @keyframes inUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes inGlow{to{text-shadow:0 0 12px rgba(255,255,255,.35)}}
+  @keyframes inGone{to{opacity:0}}
+  /* sapaan di hero */
+  .hero h1.sapa{font-size:clamp(46px,6.4vw,86px);letter-spacing:-2px}
+  @media (max-width:760px){.hero h1.sapa{font-size:clamp(34px,10vw,50px);letter-spacing:-1px}}
+  /* peran di bawah sapaan */
+  .hero h1.sapa{margin-bottom:0}
+  .hero h2.peran{font-size:clamp(38px,5vw,68px);font-weight:700;line-height:1.1;letter-spacing:-1.5px;margin:0 0 18px;padding-bottom:.08em;filter:drop-shadow(0 6px 24px rgba(0,0,0,.95))}
+  .hero h2.peran .ai{font-weight:300;font-style:italic}
+  @media (max-width:760px){.hero h2.peran{font-size:clamp(28px,8vw,40px);letter-spacing:-1px;margin-bottom:10px}}
+  /* kilau sertifikat */
+  .cert .thumb{position:relative;overflow:hidden}
+  .cert .thumb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-110%)}
+  /* lapisan glow: cuma opacity yang dianimasi, biar mulus */
+  .svc,.sk,.pslide>.glass,.hero h1.sapa{position:relative}
+  i.kilap{position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;will-change:opacity;border:1px solid rgba(255,255,255,.75);box-shadow:0 0 26px rgba(235,240,255,.4),inset 0 0 22px rgba(235,240,255,.16)}
+  .tl-item .m i.kilap{background:#fff;box-shadow:0 0 18px 5px rgba(255,255,255,.65)}
+  .kilap-teks{position:absolute;left:0;right:0;top:0;pointer-events:none;opacity:0;will-change:opacity;filter:drop-shadow(0 0 18px rgba(255,255,255,.75))}
+  .kilap-teks *{color:#fff;-webkit-text-fill-color:#fff;background:none}
+  /* What I Do: semua kartu = 1 bingkai besar, lampu sorot muter di tepi luar, nyorot ke dalam */
+  #services{position:relative}
+  .svc i.komet{position:absolute;pointer-events:none;border-radius:var(--r)}
+  .svc i.komet::before,.svc i.komet::after{content:"";position:absolute;inset:0;border-radius:inherit;--ang:inherit;
+    background:conic-gradient(from var(--ang),#fff,#fffd 20deg,#fff9 45deg,#fff4 75deg,#fff1 105deg,#fff0 135deg 225deg,#fff1 255deg,#fff4 285deg,#fff9 315deg,#fffd 340deg,#fff)}
+  .svc i.komet::before{opacity:.13;-webkit-mask:linear-gradient(#000,transparent 150px),linear-gradient(0deg,#000,transparent 150px),linear-gradient(90deg,#000,transparent 150px),linear-gradient(270deg,#000,transparent 150px);
+    mask:linear-gradient(#000,transparent 150px),linear-gradient(0deg,#000,transparent 150px),linear-gradient(90deg,#000,transparent 150px),linear-gradient(270deg,#000,transparent 150px)}
+  .svc i.komet::after{opacity:.3;padding:1px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 </style>
 </head>
 <body>
@@ -718,7 +764,7 @@
 
 <nav>
   <div class="wrap">
-    <a href="#home" class="brand"><span class="phase" id="navMoon"></span><span>Hello, I'm Hanif <em>— AI &amp; Python</em></span></a>
+    <a href="#home" class="brand"><span class="phase" id="navMoon"></span><span>Hanif <em>— AI &amp; Python</em></span></a>
     <ul id="menu">
       <li><a href="#tentang">About</a></li>
       <li><a href="#layanan">What I Do</a></li>
@@ -743,13 +789,13 @@
     <div class="hero-grid">
       <div class="rv">
         <span class="eyebrow"><i class="dot"></i> Open for collaboration</span>
-        <h1><span class="ai">AI</span> Engineer</h1>
-        <div class="sub">Building solutions, <b>shaping</b> the future.</div>
+        <h1 class="sapa"><span class="ai">Hello,</span> i'M Hanif</h1>
+        <h2 class="peran"><span class="ai">AI</span> Engineer</h2>
         <div class="hero-card">
-        <p class="lead">AI Engineer dan mahasiswa S1 Informatika UBSI. Saya membangun chatbot dan aplikasi berbasis LLM, AI Agent, otomatisasi dengan n8n, serta konten edukasi berbasis AI, dari prompt sampai jadi produk yang bisa langsung dipakai.</p>
+        <p class="lead">Mahasiswa S1 Informatika UBSI yang memanfaatkan <b>AI</b> untuk bekerja lebih cerdas dan <b>Python</b> untuk mewujudkan ide menjadi solusi nyata, mulai dari otomatisasi dan chatbot hingga aplikasi serta konten digital.</p>
         <div class="chips">
-          <span class="chip hi">LLM</span><span class="chip hi">AI Agents</span><span class="chip hi">Automation</span>
-          <span class="chip">Python</span><span class="chip">Claude</span><span class="chip">n8n</span>
+          <span class="chip hi">AI</span><span class="chip hi">Python</span>
+          <span class="chip">LLM</span><span class="chip">AI Agent</span><span class="chip">Automation</span><span class="chip">n8n</span><span class="chip">Claude</span>
         </div>
         <div class="btns">
           <a href="#kontak" class="btn primary">Let's Connect →</a>
@@ -802,7 +848,7 @@
 <!-- SKILLS -->
 <section class="slide" id="skill">
   <div class="wrap">
-    <div class="head rv"><h2><span class="phase"></span>Skills</h2><p>Skor diambil dari self-scoring Scholarship Report Ruangguru + kemampuan inti.</p></div>
+    <div class="head rv"><h2><span class="phase"></span>Skills</h2></div>
     <div class="skills">
       <div class="glass pad rv"><div class="lbl">Core Skills</div><div id="bars"></div></div>
       <div class="glass pad rv">
@@ -957,12 +1003,15 @@ const SERVICES = [
 ];
 
 const SKILLS = [
-  ["Automation & Workflow (n8n)",85],
-  ["Advanced AI Integration (RAG, Agentic)",80],
-  ["Core AI Skills (Python, ML)",77],
-  ["Prompt Engineering",88],
-  ["Logical Thinking",85],
-  ["Manajemen Administrasi",80],
+  "Core AI Skills (Python, ML)",
+  "Automation & Workflow (n8n)",
+  "Advanced AI Integration (RAG, Agentic)",
+  "Prompt Engineering",
+  "Logical Thinking",
+  "Manajemen Administrasi",
+  "LLM Apps & Chatbot",
+  "AI Content Creation",
+  "Problem Solving",
 ];
 
 const EXPERIENCE = [
@@ -1051,8 +1100,7 @@ navMoon.innerHTML = moonSVG(0);
 $("#services").innerHTML = SERVICES.map(([t,d,ic]) => `
   <div class="glass svc rv"><div class="ic">${ic}</div><h3>${t}</h3><p>${d}</p></div>`).join("");
 
-$("#bars").innerHTML = SKILLS.map(([n,v]) => `
-  <div class="bar-row"><span>${n}</span><span class="v">${v}%</span><span class="track"><span class="fill" data-w="${v}"></span></span></div>`).join("");
+$("#bars").innerHTML = SKILLS.map(n => `<div class="sk">${n}</div>`).join("");
 
 const tl = arr => arr.map(e => `
   <div class="tl-item"><i class="m"></i><div class="top"><h5>${e.t}</h5><span class="yr">${e.y}</span></div>
@@ -1118,6 +1166,25 @@ if (document.fullscreenEnabled && matchMedia("(hover:hover) and (min-width:961px
 $("#fsTipGo").addEventListener("click", () => { tipOff(); fsToggle(); });
 $("#fsTipNo").addEventListener("click", tipOff);
 document.addEventListener("fullscreenchange", tipOff);
+/* sambutan: muncul sekali saat masuk full screen, klik = lewati */
+let introSudah = false, introEl = null;
+const introOff = () => { if (introEl) { introEl.remove(); introEl = null; } };
+function intro(){
+  const F = ["567,314 686,433 370,750 497,877 623,750 750,877 623,1003 869,1249 743,1375 124,757",
+             "933,1185 814,1066 1130,750 1003,623 877,750 750,623 877,497 630,251 757,125 1376,743"];
+  const logo = i => `<svg class="${"ab"[i]}" viewBox="0 0 1500 1500"><polygon points="${F[i]}"/></svg>`;
+  introEl = document.createElement("div");
+  introEl.className = "intro";
+  introEl.innerHTML = `<div class="bg"></div>` + logo(0) + logo(1) + `<div class="say"><span>Hello, i'</span><b>M Hanif</b></div>`;
+  introEl.addEventListener("click", introOff);
+  document.body.appendChild(introEl);
+  setTimeout(introOff, 4100);
+}
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement) return introOff();
+  if (!introSudah && !matchMedia("(prefers-reduced-motion: reduce)").matches) { introSudah = true; intro(); }
+});
+
 fsTip.addEventListener("mouseenter", () => fsTip.querySelector(".bar i").style.animationPlayState = "paused");
 
 document.addEventListener("keydown", e => {
@@ -1240,27 +1307,79 @@ const pRO = new ResizeObserver(() => fitP());
 addEventListener("resize", () => fitP());
 fitP(0);
 rak(pslides, $("#pPrev"), $("#pNext"))();
-/* pas pertama kebuka, rak "ngintip" geser dikit biar orang tau bisa digeser */
-const peekIO = new IntersectionObserver(es => es.forEach(en => {
-  if (!en.isIntersecting || reduce) return;
-  const t = en.target; peekIO.unobserve(t);
-  setTimeout(() => { t.classList.add("peek"); setTimeout(() => t.classList.remove("peek"), 2800); }, 500);
-}), {threshold:.6});
-[certs, pslides].forEach(t => peekIO.observe(t));
 
 /* reveal + bar + counter */
 const io = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;
   const el = en.target; el.classList.add("in");
   el.querySelectorAll(".fill").forEach(f => f.style.width = f.dataset.w + "%");
-  el.querySelectorAll("[data-count]").forEach(n => {
-    const end = +n.dataset.count, suf = n.dataset.suffix || ""; let v = 0;
-    const step = () => { v += Math.ceil(end/30); if (v >= end) { n.textContent = end + suf; return; } n.textContent = v; requestAnimationFrame(step); };
-    reduce ? (n.textContent = end + suf) : step();
-  });
   io.unobserve(el);
 }), {threshold:.15});
 document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+/* sambutan tiap slide: jalan pas dibuka, ngulang tiap 7 detik */
+const semua = (el, q) => [...el.querySelectorAll(q)];
+const halus = "cubic-bezier(.45,0,.55,1)";
+const denyut = (el, lama, tunda = 0, ulang = 1) =>
+  el.animate([{opacity: 0, easing: halus}, {opacity: 1, easing: halus}, {opacity: 0}], {duration: lama, delay: tunda, iterations: ulang});
+const kilap = e => e.querySelector(":scope>i.kilap") || e.appendChild(Object.assign(document.createElement("i"), {className: "kilap"}));
+const sorot = (els, jeda, lama = 1700, tunda = 0) => els.forEach((e, i) => denyut(kilap(e), lama, tunda + i * jeda));
+let hitungId = 0;
+const hitung = els => {
+  const id = ++hitungId, awal = performance.now();
+  const step = t => {
+    if (id !== hitungId) return;
+    const k = Math.min(1, Math.max(0, (t - awal) / 1300));
+    els.forEach(n => n.textContent = Math.round(n.dataset.count * (1 - (1 - k) ** 3)) + (n.dataset.suffix || ""));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+/* geser dikit, tanda raknya bisa digeser */
+const intip = t => [...t.children].forEach(c => c.animate(
+  [{transform: "none", easing: halus}, {transform: "translateX(-70px)", easing: halus}, {transform: "none"}],
+  {duration: 1500, iterations: 2, composite: "add"}));
+const FX = {
+  home: el => semua(el, "h1.sapa").forEach(h => {
+    let c = h.querySelector(".kilap-teks");
+    if (!c) { const isi = h.innerHTML; c = h.appendChild(Object.assign(document.createElement("span"), {className: "kilap-teks", innerHTML: isi})); c.setAttribute("aria-hidden", "true"); }
+    denyut(c, 3200);
+  }),
+  tentang: el => hitung(semua(el, "[data-count]")),
+  layanan: el => {
+    const g = el.querySelector("#services"), k = semua(g, ".svc");
+    const ukur = () => k.forEach(c => { const i = c.querySelector(":scope>i.komet"); if (i) Object.assign(i.style,
+      {left: -(c.offsetLeft + c.clientLeft) + "px", top: -(c.offsetTop + c.clientTop) + "px", width: g.offsetWidth + "px", height: g.offsetHeight + "px"}); });
+    if (k.length && !k[0].querySelector(":scope>i.komet")) {
+      k.forEach(c => c.appendChild(Object.assign(document.createElement("i"), {className: "komet"}))
+        .animate([{"--ang": "0deg"}, {"--ang": "360deg"}], {duration: 8000, iterations: Infinity}));
+      new ResizeObserver(ukur).observe(g);
+    }
+    ukur();
+  },
+  skill: el => { const k = semua(el, ".sk"); sorot(k.slice(0, 3), 260, 1900); sorot(k.slice(3), 170, 1600, 1300); },
+  perjalanan: el => sorot(semua(el, ".tl-item .m"), 340, 1500),
+  sertifikat: el => (intip(certs), semua(el, ".cert .thumb")).filter(t => { const r = t.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth; })
+    .forEach((t, i) => t.animate([{transform: "translateX(-110%)"}, {transform: "translateX(110%)"}], {duration: 1500, delay: i * 300, easing: halus, pseudoElement: "::after"})),
+  proyek: el => { intip(pslides); semua(el, ".pslide>.glass").forEach(c => denyut(kilap(c), 2400, 0, 2)); },
+  kontak: el => semua(el, ".links a").forEach((a, i) => {
+    const o = {duration: 1500, delay: i * 450, easing: halus};
+    a.animate([{background: "#f4f5f7", color: "#000", offset: .4}, {background: "#f4f5f7", color: "#000", offset: .6}], o);
+    const sp = a.querySelector("span"); if (sp) sp.animate([{color: "#333", offset: .4}, {color: "#333", offset: .6}], o);
+  })
+};
+if (reduce) semua(document, "[data-count]").forEach(n => n.textContent = n.dataset.count + (n.dataset.suffix || ""));
+else {
+  let fxAktif, fxTunda, fxUlang;
+  const sambut = el => {
+    if (el === fxAktif) return;
+    fxAktif = el; clearTimeout(fxTunda); clearInterval(fxUlang);
+    const fx = FX[el.id]; if (!fx) return;
+    fxTunda = setTimeout(() => { fx(el); fxUlang = setInterval(() => { if (!document.hidden && !introEl) fx(el); }, 7000); }, 500);
+  };
+  const fxIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) sambut(en.target); }), {rootMargin: "-45% 0px -50% 0px"});
+  SLIDES.forEach(sl => fxIO.observe(sl));
+}
 </script>
 <script>
 /* Fushy playground — pixel pet di kanvas */
