@@ -287,6 +287,18 @@
 </div></section>
 <button id="keluarMain" class="hidden">← Keluar</button>
 <section id="main-game" class="hidden"></section>
+<section id="kunci" class="hal hidden"><div class="kaca">
+  <svg class="logo" viewBox="0 0 1500 1500"><use href="#fh"/></svg>
+  <h1>🔒 Portofolio</h1>
+  <p>Masukin sandi dulu.</p>
+  <form id="form">
+    <input id="sandi" type="password" placeholder="Sandi" autocomplete="current-password" required>
+    <button id="buka">Buka</button>
+  </form>
+  <p id="pesan" role="alert"></p>
+  <p class="tanya">No password yet?</p>
+  <a class="wa" href="https://wa.me/6285186862286?text=Hi%20Hanif%21%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20collaborating%20with%20you." target="_blank" rel="noopener">Want to collab? Let's chat →</a>
+</div></section>
 <section id="porto" class="hidden"></section>
 <script>
 const $ = s => document.querySelector(s);
@@ -330,10 +342,9 @@ addEventListener("popstate", e => {
   ke(h, true); if (h === "Jasa") detailJasa(!!s.d);
 });
 function ke(nama, dariRiwayat){
-  if (nama === "Portofolio") return location.assign("https://hnfaell.github.io/hnfael/");   // porto publik, tanpa sandi
   if (nama === "Keluar") return location.reload();   // balik ke beranda, Porto kekunci lagi
   const id = {Beranda: "beranda", "e-Book": "ebook", Game: "game", Jasa: "jasa", Main: "main-game", Baca: "main-game"}[nama] ?? (terbuka ? "porto" : "kunci");
-  for (const x of ["beranda", "ebook", "game", "jasa", "main-game", "porto"]) $("#" + x).classList.toggle("hidden", x !== id);
+  for (const x of ["beranda", "ebook", "game", "jasa", "main-game", "kunci", "porto"]) $("#" + x).classList.toggle("hidden", x !== id);
   if (id !== "main-game") { $("#main-game").replaceChildren(); diamIntro(); }
   $("#keluarMain").classList.toggle("hidden", id !== "main-game");
   $("#keluarMain").classList.toggle("di-catur", nama === "Main");
@@ -352,6 +363,33 @@ function ke(nama, dariRiwayat){
   if (id === "kunci") { $("#sandi").focus(); muatData().catch(() => {}); }
   if (!dariRiwayat) catat(nama);
 }
+// data porto (6 MB lebih) baru di-download pas halaman kunci dibuka, biar pengunjung lain ga kebebanan
+let janjiData;
+const muatData = () => janjiData ??= new Promise((beres, gagal) => {
+  const s = Object.assign(document.createElement("script"), {src: "data.js", onload: beres, onerror: () => { s.remove(); janjiData = null; gagal(); }});
+  document.head.appendChild(s);
+});
+$("#form").onsubmit = async e => {
+  e.preventDefault(); penuh(); siapSuara(); $("#pesan").textContent = ""; $("#buka").textContent = "Membuka…";
+  try { await muatData(); }
+  catch { kecil(); $("#pesan").textContent = "Gagal memuat, cek internet lalu coba lagi."; $("#buka").textContent = "Buka"; return; }
+  try {
+    const dasar = await crypto.subtle.importKey("raw", new TextEncoder().encode($("#sandi").value), "PBKDF2", false, ["deriveKey"]);
+    const kunci = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(DATA.salt), iterations:DATA.iter, hash:"SHA-256"}, dasar, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    const isi = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(DATA.iv)}, kunci, b64(DATA.isi));
+    const f = document.createElement("iframe"); f.allow = "fullscreen; autoplay";
+    // udah otomatis full screen: buang saran "tekan F" & tombol Full screen di porto
+    f.onload = () => { f.contentDocument.head.insertAdjacentHTML("beforeend", "<style>#fsTip,#fsBtn{display:none!important}body:has(>.intro) #home .eyebrow{animation:layang .55s cubic-bezier(.2,.8,.2,1) 3.1s backwards}body:has(>.intro) #home h1.sapa{animation:layang .55s cubic-bezier(.2,.8,.2,1) 3.16s backwards}body:has(>.intro) #home h2.peran{animation:layang .55s cubic-bezier(.2,.8,.2,1) 3.22s backwards}body:has(>.intro) #home .poster>img{animation:layang .55s cubic-bezier(.2,.8,.2,1) 3.26s backwards}body:has(>.intro) #home .poster>.badge{animation:layang .55s cubic-bezier(.2,.8,.2,1) 3.4s backwards}body:has(>.intro) #home .hero-card{animation:layang .55s cubic-bezier(.2,.8,.2,1) 3.3s backwards}@keyframes layang{from{opacity:0;translate:0 46px;scale:.94}}</style>"); sebarBintang(f.contentDocument); pasangMusik(f.contentWindow); f.dataset.siap = 1; sambut(!$("#porto").classList.contains("hidden")); siapPorto(); };
+    let siapPorto; const dimuat = new Promise(r => siapPorto = r);
+    bingkai = f; f.srcdoc = new TextDecoder().decode(isi);
+    $("#porto").replaceChildren(f); terbuka = true;
+    $("#kunci").classList.add("kebuka"); await Promise.all([dimuat, new Promise(r => setTimeout(r, 750))]);   // gelap dulu & porto selesai dimuat, biar yang pertama keliatan FH
+    // tirai gelap nutupin porto sampai FH udah kegambar (HP suka nampilin porto duluan)
+    const tirai = document.body.appendChild(Object.assign(document.createElement("div"), {id: "tirai"}));
+    ke("Portofolio"); $("#kunci").classList.remove("kebuka"); setTimeout(() => tirai.remove(), 400);
+  } catch { kecil(); $("#pesan").textContent = "Sandi salah."; }
+  $("#buka").textContent = "Buka";
+};
 // [nomor, judul, warna sampul, ada gambar]
 document.querySelectorAll("[data-rak]").forEach(x => x.innerHTML = `<div class="buku"><div class="sampul" style="--w:#2a1f4a"><img src="ebook/sampul.jpg" alt="Sampul 4 Pilar Jago AI" draggable="false"></div><b>4 Pilar Jago AI</b><button data-baca>Baca gratis</button></div>`);
 document.querySelectorAll("[data-game]").forEach(x => x.innerHTML = `<div class="buku"><div class="sampul"><img src="ebook/sampul-catur.jpg" alt="Sampul Catur.io" draggable="false"></div><b>Catur.io</b><button data-main="catur">Main sekarang</button></div>`);
