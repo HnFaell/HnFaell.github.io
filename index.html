@@ -201,7 +201,7 @@
     .bento{grid-template-rows:repeat(32,minmax(0,1fr));height:max(760px,100cqh - 80px)}
     .k-tinggi.k-kursus{grid-area:19/1/27/2;margin-top:8px} .k-lebar{grid-area:27/1/33/2}
   }
-  /* e-Book, Game, Jasa = gaya beranda */
+  /* e-Book, Game, Layanan = gaya beranda */
   #atas{background:#06101eb3}
   #ebook,#game{display:flex;overflow-y:auto}
   .papan{width:min(calc(100% - 24px),860px);margin:auto;padding:14px;border-radius:30px;background:#06101e8c;border:1px solid #ffffff1f;backdrop-filter:blur(10px);box-shadow:0 30px 70px #0008}
@@ -256,7 +256,7 @@
       <button class="ubin k-tinggi" data-main="catur"><span class="isi"><img src="ebook/sampul-catur.jpg" alt="" draggable="false"><u>↗</u></span><span class="batang"><span><small>Game</small><b>Catur.io</b></span><em>Main</em></span></button>
       <button class="ubin k-besar" data-baca><span class="teks"><small>e-Book</small><b>4 Pilar Jago AI</b><i>Model, Prompt, Skills, dan MCP. Gratis.</i><em>Baca</em></span><img class="buku-img" src="ebook/sampul.jpg" alt="" draggable="false"></button>
       <button class="ubin k-tinggi k-kursus" data-kursus><span class="isi"><img src="ebook/sampul-kursus.svg" alt="" draggable="false"><u>↗</u></span><span class="batang"><span><small>e-Course</small><b>AI Engineer</b></span><em>Mulai</em></span></button>
-      <button class="ubin k-lebar" data-jasa><span class="teks"><small>Jasa</small><b>Web Portofolio</b><i>Semua karya kamu dalam satu link.</i></span><span class="layar"><img src="media/contoh.jpg" alt="" draggable="false"><em>Liat detail</em></span></button>
+      <button class="ubin k-lebar" data-jasa><span class="teks"><small>Layanan</small><b>Web Portofolio</b><i>Semua karya kamu dalam satu link.</i></span><span class="layar"><img src="media/contoh.jpg" alt="" draggable="false"><em>Liat detail</em></span></button>
     </div>
   </div>
   <div id="nav-geser"><button data-arah="-1" aria-label="Sebelumnya">‹</button><span><i></i></span><button data-arah="1" aria-label="Berikutnya">›</button></div>
@@ -264,8 +264,8 @@
 <section id="ebook" class="daftar hidden"><div class="papan"><button class="ubin k-besar satu " data-baca><span class="teks"><small>e-Book</small><b>4 Pilar Jago AI</b><i>Model, Prompt, Skills, dan MCP. Gratis.</i><em>Baca</em></span><img class="buku-img" src="ebook/sampul.jpg" alt="" draggable="false"></button><button class="ubin k-besar satu" data-kursus><span class="teks"><small>e-Course</small><b>Jadi AI Engineer</b><i>Belajar per bab: coba, kuis, praktik. Gratis.</i><em>Mulai</em></span><img class="buku-img" src="ebook/sampul-kursus.svg" alt="" draggable="false"></button></div></section>
 <section id="game" class="daftar hidden"><div class="papan"><button class="ubin k-besar satu " data-main="catur"><span class="teks"><small>Game</small><b>Catur.io</b><i>Catur klasik lawan komputer. Santai aja.</i><em>Main</em></span><img class="buku-img" src="ebook/sampul-catur.jpg" alt="" draggable="false"></button></div></section>
 <section id="jasa" class="daftar hidden"><div class="isi-bawah">
-  <div id="daftarJasa"><div class="papan"><button class="ubin k-besar satu lanskap" id="bukaPorto"><span class="teks"><small>Jasa</small><b>Web Portofolio</b><i>Semua karya kamu dalam satu link.</i><em>Liat detail</em></span><span class="layar"><img src="media/contoh.jpg" alt="" draggable="false"></span></button></div></div>
-  <button id="balikJasa" class="hidden">← Semua jasa</button>
+  <div id="daftarJasa"><div class="papan"><button class="ubin k-besar satu lanskap" id="bukaPorto"><span class="teks"><small>Layanan</small><b>Web Portofolio</b><i>Semua karya kamu dalam satu link.</i><em>Liat detail</em></span><span class="layar"><img src="media/contoh.jpg" alt="" draggable="false"></span></button></div></div>
+  <button id="balikJasa" class="hidden">← Semua layanan</button>
   <div class="produk hidden" id="detailJasa">
     <div class="pratinjau">
       <video id="vidBesar" src="media/contoh.mp4" poster="media/contoh.jpg" controls muted loop playsinline></video>
@@ -311,7 +311,7 @@
 const $ = s => document.querySelector(s);
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let terbuka = false;
-const tombol = ["Beranda", "e-Learning", "Game", "Jasa", "Portofolio", "Keluar"].map(nama => {
+const tombol = ["Beranda", "e-Learning", "Game", "Layanan", "Portofolio", "Keluar"].map(nama => {
   const t = document.createElement("button"); t.textContent = nama; t.onclick = () => ke(nama); $("#atas").append(t); return t;
 });
 // browser cuma ngizinin full screen kalau dipanggil langsung dari klik / Enter
@@ -346,11 +346,11 @@ function catat(nama){
 }
 addEventListener("popstate", e => {
   const s = e.state || {h:"Beranda"}, h = {Main:"Game", Baca:"e-Learning"}[s.h] ?? s.h;
-  ke(h, true); if (h === "Jasa") detailJasa(!!s.d);
+  ke(h, true); if (h === "Layanan") detailJasa(!!s.d);
 });
 function ke(nama, dariRiwayat){
   if (nama === "Keluar") return location.reload();   // balik ke beranda, Porto kekunci lagi
-  const id = {Beranda: "beranda", "e-Learning": "ebook", Game: "game", Jasa: "jasa", Main: "main-game", Baca: "main-game"}[nama] ?? (terbuka ? "porto" : "kunci");
+  const id = {Beranda: "beranda", "e-Learning": "ebook", Game: "game", Layanan: "jasa", Main: "main-game", Baca: "main-game"}[nama] ?? (terbuka ? "porto" : "kunci");
   for (const x of ["beranda", "ebook", "game", "jasa", "main-game", "kunci", "porto"]) $("#" + x).classList.toggle("hidden", x !== id);
   if (id !== "main-game") { $("#main-game").replaceChildren(); diamIntro(); }
   $("#keluarMain").classList.toggle("hidden", id !== "main-game");
@@ -409,9 +409,9 @@ document.querySelectorAll("[data-baca]").forEach(b => b.onclick = () => {
 const detailJasa = buka => {
   $("#daftarJasa").classList.toggle("hidden", buka); $("#detailJasa").classList.toggle("hidden", !buka); $("#balikJasa").classList.toggle("hidden", !buka); $("#jasa").scrollTop = 0; if (buka) pratinjau(0); putar(buka);
 };
-$("#bukaPorto").onclick = () => { history.pushState({h:"Jasa", d:1}, ""); detailJasa(true); };
+$("#bukaPorto").onclick = () => { history.pushState({h:"Layanan", d:1}, ""); detailJasa(true); };
 $("#balikJasa").onclick = () => history.back();
-tombol.find(t => t.textContent === "Jasa").addEventListener("click", () => { history.replaceState({h:"Jasa"}, ""); detailJasa(false); });
+tombol.find(t => t.textContent === "Layanan").addEventListener("click", () => { history.replaceState({h:"Layanan"}, ""); detailJasa(false); });
 const putar = ya => ya ? $("#vidBesar").play().catch(() => {}) : $("#vidBesar").pause();
 function pratinjau(n){   // 0 = video, 1..3 = gambar
   $("#vidBesar").classList.toggle("hidden", n !== 0); $("#ssBesar").classList.toggle("hidden", n === 0);
@@ -430,7 +430,7 @@ document.querySelectorAll("[data-kopi]").forEach(b => b.onclick = () => $("#kopi
 (function ajakKopi(){ setTimeout(() => { const k = $(".kopi-btn"); k.classList.add("bicara"); setTimeout(() => { k.classList.remove("bicara"); ajakKopi(); }, 5000); }, 30000 + Math.random() * 30000); })();
 $("#tutupKopi").onclick = () => $("#kopi").close();
 $("#kopi").onclick = e => { if (e.target === $("#kopi")) $("#kopi").close(); };
-document.querySelectorAll("[data-jasa]").forEach(b => b.onclick = () => { ke("Jasa"); history.replaceState({h:"Jasa", d:1}, ""); detailJasa(true); });
+document.querySelectorAll("[data-jasa]").forEach(b => b.onclick = () => { ke("Layanan"); history.replaceState({h:"Layanan", d:1}, ""); detailJasa(true); });
 document.querySelectorAll("[data-ke]").forEach(b => b.onclick = () => ke(b.dataset.ke));
 document.querySelectorAll("[data-main]").forEach(b => b.onclick = () => {
   ke("Main"); const f = document.createElement("iframe"); f.src = `game/${b.dataset.main}/index.html?v=16`; f.title = "Game"; f.allow = "autoplay"; $("#main-game").replaceChildren(f);
