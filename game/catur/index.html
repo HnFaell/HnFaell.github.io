@@ -642,7 +642,9 @@ const judulPuzzle=()=>(me==='w'?'Putih':'Hitam')+': '+(pz.jenis==='m'?'skakmat':
 function cekPuzzle(m){
  const mat=!legal(play(cur,m)).length&&inCheck(play(cur,m));   // skakmat cara lain tetap bener
  if(uci(m)===pz.m[pz.i]||mat){pz.i++;return true;}
- drag=null;sel=-1;marks.clear();hijau=null;pesan='❌ Bukan itu, coba lagi';ping(160,0,.2,.3);draw();return false;
+ drag=null;sel=-1;marks.clear();hijau=null;const salah=pesan='❌ Bukan itu, coba lagi',g=gen;ping(160,0,.2,.3);draw();
+ setTimeout(()=>{if(g===gen&&pz&&pesan===salah){pesan='';draw();}},1300);   // sebentar aja, instruksinya balik lagi
+ return false;
 }
 function habisLangkah(){
  if(result||pz.i>=pz.m.length){if(!result)menang();pz.beres=true;pesan=pz.jenis==='m'?'✅ Mantap, skakmat!':'✅ Mantap, Player unggul!';draw();}
