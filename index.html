@@ -423,7 +423,7 @@ $("#kopi").onclick = e => { if (e.target === $("#kopi")) $("#kopi").close(); };
 document.querySelectorAll("[data-jasa]").forEach(b => b.onclick = () => { ke("Jasa"); history.replaceState({h:"Jasa", d:1}, ""); detailJasa(true); });
 document.querySelectorAll("[data-ke]").forEach(b => b.onclick = () => ke(b.dataset.ke));
 document.querySelectorAll("[data-main]").forEach(b => b.onclick = () => {
-  ke("Main"); const f = document.createElement("iframe"); f.src = `game/${b.dataset.main}/index.html?v=13`; f.title = "Game"; f.allow = "autoplay"; $("#main-game").replaceChildren(f);
+  ke("Main"); const f = document.createElement("iframe"); f.src = `game/${b.dataset.main}/index.html?v=15`; f.title = "Game"; f.allow = "autoplay"; $("#main-game").replaceChildren(f);
   const ac = b.dataset.main === "catur" && localStorage.getItem("catur-suara") !== "0" ? new AudioContext() : null;
   f.onload = () => { f.contentWindow.focus(); if (ac) suaraIntro(ac); };
 });

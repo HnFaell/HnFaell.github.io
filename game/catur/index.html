@@ -103,23 +103,21 @@ aside.review #mv{min-height:64px}
 #vs.buka .atas{transform:translateY(-101%)} #vs.buka .bawah{transform:translateY(101%)} #vs.buka span{opacity:0}
 @keyframes tutupA{from{transform:translateY(-101%)}}@keyframes tutupB{from{transform:translateY(101%)}}@keyframes vsMuncul{from{opacity:0;scale:0}}
 #menu{position:fixed;inset:0;z-index:18;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;overflow-y:auto;background:radial-gradient(circle at 50% 30%,#2a2118,#0b0b0e 70%)}
-#menu[hidden],#mUtama[hidden],#mSetting[hidden]{display:none}
+#menu[hidden]{display:none}
 #menu>img{width:min(26vw,16svh,120px);filter:drop-shadow(0 14px 18px #000a)}
 #menu h1{font:800 min(12vw,8svh,56px)/1.2 Poppins,system-ui,sans-serif;margin-bottom:8px}#menu h1 em{font-style:normal;color:#f0a94a}
-#mUtama,#mSetting{display:flex;flex-direction:column;gap:10px;width:min(100%,300px)}
+#mUtama{display:flex;flex-direction:column;gap:10px;width:min(100%,300px)}
 #menu button{padding:14px;border-radius:14px;font-size:16px;font-weight:700}
 #menu button.utama{background:#e09a2f;color:#1a1208}
-#mIsi .setel{display:flex;flex-direction:column;gap:10px}#mIsi .setel label{display:flex;align-items:center;justify-content:space-between;gap:12px}#mIsi .setel select{width:60%}
 #pzBar{display:none}
 body.pz #pzBar{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pzBar button{padding:12px;border-radius:12px;font-weight:700}#pzLagi{background:#e09a2f;color:#1a1208}
-body.pz .nav,body.pz .aksi,body.pz #nw,body.pz #mv,body.pz #rev2,body.pz #eval{display:none!important}
+body.pz .nav,body.pz .aksi,body.pz #nw,body.pz #mv,body.pz #rev2,body.pz .setel,body.pz #eval{display:none!important}
 body.pz #st{font-size:17px;font-weight:700}
 </style></head><body>
 <div id="intro" role="button" aria-label="Lewati intro"><div class="panggung"><div class="petak"></div><div class="cincin"></div><img class="kuda" src="img/wN.svg" alt=""><div class="bri">!!</div></div><h1>Catur<em>.io</em></h1><small>klik buat lewati</small></div>
 <div id="menu" hidden>
  <img src="img/wN.svg" alt=""><h1>Catur<em>.io</em></h1>
- <div id="mUtama"><button id="mMain" class="utama">▶ Game baru</button><button id="mPuzzle">🧩 Puzzle</button><button id="mSetel">⚙️ Setting</button><button id="mKeluar">← Keluar</button></div>
- <div id="mSetting" hidden><div id="mIsi"></div><button id="mSuara"></button><button id="mBalik">← Kembali</button></div>
+ <div id="mUtama"><button id="mMain" class="utama">▶ Game baru</button><button id="mPuzzle">🧩 Puzzle</button><button id="mKeluar">← Keluar</button></div>
 </div>
 <main>
 <div class="col">
@@ -285,6 +283,8 @@ function thud(delay=0,v=1){
 function ping(f,delay,len=.18,v=.25){
  if(!ac)return;const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;
  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(outSfx);o.start(t);o.stop(t+len+.02);}
+/* bunyi menang: marimba dua nada, pendek & kalem */
+function menang(){[[523,.35],[784,.49]].forEach(([f,t])=>{ping(f,t,.7,.3);ping(f*4,t,.12,.06);});}
 function bunyi(m,s){
  const at=SLIDE/1000;thud(at);
  if(m.cs)thud(at+.13,.9);
@@ -427,7 +427,7 @@ function verdict(){
 function finish(t,paksa){
  result=t;pesan='';manual=!!paksa;showEnd=true;pres=[];sel=-1;drag=null;promo.hidden=true;
  if(paksa){gen++;busy=false;view=null;}
- [523,659,784].forEach((f,i)=>ping(f,.35+i*.14,.5,.2));
+ if(t.includes('Player menang'))menang();else[523,659,784].forEach((f,i)=>ping(f,.35+i*.14,.5,.2));
  draw();
 }
 
@@ -645,7 +645,7 @@ function cekPuzzle(m){
  drag=null;sel=-1;marks.clear();hijau=null;pesan='❌ Bukan itu, coba lagi';ping(160,0,.2,.3);draw();return false;
 }
 function habisLangkah(){
- if(result||pz.i>=pz.m.length){pz.beres=true;pesan=pz.jenis==='m'?'✅ Mantap, skakmat!':'✅ Mantap, Player unggul!';draw();}
+ if(result||pz.i>=pz.m.length){if(!result)menang();pz.beres=true;pesan=pz.jenis==='m'?'✅ Mantap, skakmat!':'✅ Mantap, Player unggul!';draw();}
  else{pesan='✔ Bener! Sisa '+sisa()+' langkah';draw();lawanPuzzle(700);}
 }
 function bantu(penuh){
@@ -658,14 +658,9 @@ $('pzBantu').onclick=()=>bantu(false);$('pzJawab').onclick=()=>bantu(true);$('pz
 /* ---- intro ~3 detik ---- */
 let pembuka=$('intro'),jadwal=[];
 /* menu awal: Game baru, Puzzle, Setting, Keluar */
-const menu=$('menu'),bukaMenu=ya=>{menu.hidden=!ya;$('mUtama').hidden=false;$('mSetting').hidden=true;parent.postMessage(ya?'menu-buka':'menu-tutup','*');};
-$('mIsi').appendChild(document.querySelector('.setel'));
-const suaraMenu=()=>$('mSuara').textContent=on_?'🔊 Suara: nyala':'🔇 Suara: mati';
+const menu=$('menu'),bukaMenu=ya=>{menu.hidden=!ya;$('mUtama').hidden=false;parent.postMessage(ya?'menu-buka':'menu-tutup','*');};
 $('mMain').onclick=()=>{bukaMenu(false);newGame();};
 $('mPuzzle').onclick=()=>{bukaMenu(false);puzzleBaru();};   // ga pakai level, langsung acak
-$('mSetel').onclick=()=>{$('mUtama').hidden=true;$('mSetting').hidden=false;suaraMenu();};
-$('mBalik').onclick=()=>bukaMenu(true);
-$('mSuara').onclick=()=>{sn.click();suaraMenu();};
 $('mKeluar').onclick=()=>parent.postMessage('keluar-game','*');
 addEventListener('message',e=>{if(e.data==='ke-menu'){gen++;busy=false;layar?.remove();layar=null;bukaMenu(true);}});
 /* layar nutup: COM vs Player, lalu kebuka. COM baru mikir setelah tirainya hilang */
