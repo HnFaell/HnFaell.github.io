@@ -1,0 +1,371 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jadi AI Engineer</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07080b;color:#d9dce3;font:15.5px/1.7 system-ui,sans-serif;padding:0 16px 80px}
+main{max-width:720px;margin:0 auto}
+header{padding:44px 0 22px;text-align:center}
+h1{font-size:clamp(32px,8vw,52px);line-height:1.1;color:#fff}
+h1 em{font-style:normal;background:linear-gradient(90deg,#60a5fa,#a78bfa,#f472b6,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:#9aa0ad;margin-top:10px}
+details{border:1px solid #ffffff1f;border-radius:16px;background:#0f1116;margin-top:12px;overflow:hidden}
+summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:14px 16px;user-select:none}
+summary::-webkit-details-marker{display:none}
+.bab{--a:#a78bfa}
+.bab[open]{border-color:color-mix(in srgb,var(--a) 50%,transparent)}
+.no{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;background:color-mix(in srgb,var(--a) 20%,#0d0f15);color:var(--a)}
+.jd{flex:1;min-width:0}.jd b{display:block;color:#fff;line-height:1.35}.jd small{color:#9aa0ad}
+.status{flex:none;font-size:11.5px;border:1px solid #ffffff30;border-radius:999px;padding:2px 10px;color:#9aa0ad}
+.status.ada{color:var(--a);border-color:color-mix(in srgb,var(--a) 55%,transparent)}
+.isi{padding:0 12px 14px}
+.laci{border-radius:12px;background:#0a0c11;margin-top:8px}
+.laci summary{padding:11px 14px}.laci summary b{flex:1;color:#fff;font-weight:600}
+.laci summary::after{content:'+';color:var(--a);font-size:20px;line-height:1}.laci[open] summary::after{content:'−'}
+.laci summary .cek{width:18px;color:#34d399;font-weight:800}
+.badan{padding:2px 14px 16px}.badan p{margin:9px 0}.badan b{color:#fff}
+.laci.kosong{padding:11px 14px;color:#8b919e}
+button,textarea{font:inherit;color:inherit}
+.tb{cursor:pointer;border:1px solid #ffffff30;border-radius:10px;background:#151821;padding:8px 13px}
+.tb:hover{border-color:var(--a)}
+.tb:disabled{cursor:default;opacity:.45}
+.tb.benar{border-color:#34d399;background:#34d39922;opacity:1}.tb.salah{border-color:#f87171;background:#f8717122;opacity:1}
+.tandai{margin-top:8px;color:var(--a)}
+.alur{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;justify-content:center;margin:12px 0}
+.alur div{flex:1;min-width:130px;border:1px solid #ffffff22;border-radius:12px;padding:10px;text-align:center;font-size:13.5px;line-height:1.5}
+.alur div.inti{border-color:var(--a);background:color-mix(in srgb,var(--a) 13%,transparent)}
+.alur span{align-self:center;color:var(--a)}
+@media(max-width:520px){.alur{flex-direction:column}.alur span{rotate:90deg}}
+.kotak{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0}
+.kotak>*{border:1px solid #ffffff22;border-radius:12px;padding:11px 13px;text-align:left;background:#0f1116;font-size:14px;line-height:1.55}
+.kartu{cursor:pointer;min-height:104px}.kartu b{display:block;margin-bottom:4px;color:var(--a)}.kartu span{color:#8b919e}.kartu.balik span{color:#d9dce3}
+.ketik{font:15px/1.8 ui-monospace,monospace;border:1px dashed #ffffff30;border-radius:12px;padding:12px 14px;margin:10px 0;color:#fff}
+.peluang{display:grid;gap:6px;margin:8px 0}
+.peluang button{display:grid;grid-template-columns:88px 1fr 42px;gap:10px;align-items:center;text-align:left}
+.peluang i{height:8px;border-radius:6px;background:var(--a)}
+.soal{margin-top:14px}.soal>div{display:grid;gap:6px;margin-top:6px}.soal .tb{text-align:left}
+.jelas{font-size:14px;color:#aeb4c0;border-left:3px solid var(--a);padding-left:10px}
+textarea{width:100%;min-height:104px;background:#07080b;border:1px solid #ffffff30;border-radius:12px;padding:10px 12px;margin-top:8px;resize:vertical}
+footer{text-align:center;color:#8b919e;font-size:13px;margin-top:40px}
+
+.laci{display:flex;width:100%;gap:10px;align-items:center;text-align:left;border:0;padding:11px 14px;color:#fff;cursor:pointer}
+button.laci:hover{background:#151821}
+.laci .panah{margin-left:auto;color:var(--a)}
+article{--a:#a78bfa;padding-top:34px}
+body.baca{min-height:100vh;background:radial-gradient(90% 420px at 50% 0%,#a78bfa33,transparent 75%),linear-gradient(#ffffff08 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/44px 44px,#07080b}
+.kepala{text-align:center;margin-bottom:24px}
+.tag{display:inline-block;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 55%,transparent);border-radius:999px;padding:3px 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+article h2{color:#fff;font-size:clamp(28px,7vw,42px);line-height:1.2;margin-top:14px}
+article .badan{padding:0;font-size:16.5px}
+article nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:36px;padding-top:20px;border-top:1px solid #ffffff1f}
+article nav .tb{font-size:14px;line-height:1.4}
+article nav #mundur{text-align:left}.maju-tb{text-align:right}
+article nav small{display:block;color:#8b919e}
+@media(max-width:520px){article nav{grid-template-columns:1fr 1fr}.tengah{grid-column:1/-1;order:3}}
+[hidden]{display:none!important}
+
+article h3{color:#fff;font-size:21px;margin:30px 0 10px;line-height:1.3}
+article p{margin:12px 0}
+article ol,article ul{padding-left:22px}article li{margin:7px 0}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0}
+article th,article td{border:1px solid #ffffff22;padding:9px 11px;text-align:left;vertical-align:top}
+article th{color:var(--a);background:#a78bfa1c}article td{background:#0d0f15cc}article td:first-child{color:#fff;font-weight:600}
+blockquote{border-left:4px solid var(--a);background:#a78bfa1a;border-radius:0 14px 14px 0;padding:14px 18px;margin:18px 0;color:#fff;font-weight:600}
+.contoh{border:1px solid #ffffff22;border-left:4px solid #8b919e;border-radius:10px;padding:11px 15px;margin:10px 0;background:#0d0f15}
+.contoh.bagus{border-left-color:#34d399}.contoh small{display:block;color:#9aa0ad;font-weight:700;font-size:13px}
+.inti-bab{margin-top:30px;border:1px solid color-mix(in srgb,var(--a) 45%,transparent);border-radius:14px;padding:14px 18px;background:#a78bfa12}
+.inti-bab b{color:var(--a)}
+/* animasi masuk & keluar */
+#hal-daftar,#hal-materi{transition:opacity .2s ease,transform .2s ease}
+.keluar{opacity:0;transform:translateY(-14px)}
+.muncul>*{animation:masuk .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 55ms)}
+@keyframes masuk{from{opacity:0;transform:translateY(20px)}}
+details[open]>.isi>*{animation:masuk .35s ease backwards;animation-delay:calc(var(--i,0) * 35ms)}
+details>.isi{transition:opacity .2s,transform .2s}
+details.nutup>.isi{opacity:0;transform:translateY(-8px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+pre{background:#05060a;border:1px solid #ffffff22;border-radius:12px;padding:13px 15px;overflow-x:auto;margin:12px 0;font:13.5px/1.65 ui-monospace,monospace;color:#cfe3ff}
+#musik{position:fixed;top:12px;right:12px;z-index:5;cursor:pointer;border:1px solid #ffffff30;border-radius:999px;background:#10131ae6;padding:8px 14px;font-size:13px}
+#musik[aria-pressed=true]{background:#eef0f5;color:#07080b}
+header{padding-top:62px}body.baca article{padding-top:58px}
+</style></head><body><button id="musik" aria-pressed="false">♪ Musik</button>
+<main>
+<div id="hal-daftar">
+<header>
+  <h1>Jadi <em>AI Engineer</em></h1>
+  <p>Pilih bab, buka lacinya, pilih pelajaran.</p>
+</header>
+<div id="daftar"></div>
+<footer>Urutan bab mengikuti roadmap.sh AI Engineer · ditulis ulang oleh @hnfael</footer>
+</div>
+<article id="hal-materi" hidden>
+  <div class="kepala"><span class="tag" id="tag"></span><h2 id="judul"></h2></div>
+  <div class="badan" id="badan"></div>
+  <nav><button class="tb" id="mundur"></button><button class="tb tengah" id="semua">Semua materi</button><button class="tb maju-tb" id="lanjut"></button></nav>
+</article>
+</main>
+
+<template id="bab1">
+  <section data-id="1.1" data-judul="Apa itu AI Engineer">
+
+<p>Bayangkan ada toko online yang kewalahan membalas chat: "Stoknya masih ada?", "Ukuran L berapa?", "Bisa dikirim hari ini?". Model AI sebenarnya sudah pandai merangkai jawaban. Masalahnya, ia <b>tidak tahu stok toko itu</b>, tidak tahu aturan tokonya, dan bisa saja mengarang harga.</p>
+<p>Orang yang membereskan celah itulah AI Engineer.</p>
+<blockquote>AI Engineer membuat produk yang di dalamnya ada AI yang bekerja, dan memastikan hasilnya bisa dipercaya.</blockquote>
+<div class="alur"><div>Model yang sudah jadi<br>(Claude, Gemini, GPT)</div><span>→</span><div class="inti"><b>AI Engineer</b><br>data · alat · aturan · tes</div><span>→</span><div>Produk yang dipakai orang</div></div>
+<h3>Sehari-harinya ngapain?</h3>
+<div class="kotak"><div><b>Menyambungkan</b><br>Menghubungkan model ke data: daftar stok, dokumen, database.</div><div><b>Mengatur</b><br>Menulis instruksi: boleh jawab apa, harus menolak apa, bentuk jawabannya seperti apa.</div><div><b>Menguji</b><br>Mencoba banyak pertanyaan, menghitung berapa yang salah, lalu memperbaikinya.</div><div><b>Menjaga</b><br>Mengawasi biaya, kecepatan, dan keamanan setelah dipakai orang.</div></div>
+<h3>Contoh: chatbot toko</h3>
+<ol><li>Pelanggan bertanya, "Kaos hitam ukuran L ada?"</li><li>Program mencari di data stok.</li><li>Hasil pencarian dikirim ke model bersama pertanyaannya.</li><li>Model menyusun jawaban yang ramah <b>berdasarkan data itu</b>.</li><li>Kalau datanya tidak ada, ia diarahkan bilang "saya cek dulu ke admin", bukan menebak.</li></ol>
+<p>Perhatikan: model cuma dipakai di langkah 4. Langkah lainnya adalah pekerjaan rekayasa biasa. Itu sebabnya dasar pemrograman tetap penting.</p>
+<h3>Salah kaprah yang sering</h3>
+<div class="contoh"><small>"AI Engineer = jago nanya ke chatbot"</small>Itu pengguna yang mahir. AI Engineer membuat sesuatu yang dipakai orang lain.</div>
+<div class="contoh"><small>"Harus bikin model sendiri"</small>Tidak. Kebanyakan memakai model yang sudah ada lewat API.</div>
+<h3>Cek cepat</h3>
+<p><b>Kalau AI-nya dicabut, apakah fungsi utama produknya hilang?</b> Coba tebak:</p>
+<div class="soal" data-tanya="Chatbot toko yang menjawab pertanyaan stok." data-pilih="Produk AI|Bukan produk AI" data-benar="0" data-kenapa="Tanpa model, chatbotnya tidak bisa menjawab."></div>
+<div class="soal" data-tanya="Web kalkulator yang kodenya ditulis dengan bantuan AI." data-pilih="Produk AI|Bukan produk AI" data-benar="1" data-kenapa="AI cuma membantu membuatnya. Kalkulatornya tetap jalan tanpa AI."></div>
+<div class="inti-bab"><b>Intinya</b><ul><li>Modelnya sudah jadi, produknya yang dibangun.</li><li>Kerjanya: sambungkan, atur, uji, jaga.</li><li>Produk AI = fungsi utamanya hilang kalau AI-nya dicabut.</li></ul></div>
+  </section>
+  <section data-id="1.2" data-judul="AI Engineer vs ML Engineer">
+
+<p>Dua profesi ini sering tertukar karena sama-sama "kerja dengan AI". Bedanya ada di <b>apa yang mereka bangun</b>.</p>
+<p>Ibaratnya, ML (Machine Learning) Engineer membuat <b>mesin</b>. AI Engineer membuat <b>mobil</b> yang memakai mesin itu: setir, rem, dasbor, dan memastikan aman dikendarai.</p>
+<table><tr><th></th><th>AI Engineer</th><th>ML Engineer</th></tr><tr><td>Fokus</td><td>Produk di atas model</td><td>Modelnya sendiri</td></tr><tr><td>Pekerjaan</td><td>API, prompt, RAG, agent, pengujian</td><td>Menyiapkan data, melatih, menyetel, menyajikan model</td></tr><tr><td>Bekal utama</td><td>Pemrograman dan rancang sistem</td><td>Matematika, statistik, PyTorch</td></tr><tr><td>Pertanyaan khas</td><td>"Kenapa jawabannya ngarang, dan bagaimana mencegahnya?"</td><td>"Kenapa akurasi modelnya turun saat dilatih?"</td></tr></table>
+<h3>Satu masalah, dua sudut</h3>
+<p>Aplikasi belanja ingin merekomendasikan barang.</p>
+<div class="kotak"><div><b>ML Engineer</b><br>Melatih model rekomendasi dari riwayat belanja jutaan pengguna.</div><div><b>AI Engineer</b><br>Membuat asisten belanja: pengguna mengetik "kado buat ayah, budget 100 ribu", lalu asisten mencari di katalog dan menjelaskan pilihannya.</div></div>
+<p>Di lapangan batasnya sering tumpang tindih, apalagi di tim kecil. Judul lowongan juga belum seragam, jadi <b>baca daftar tugasnya</b>, jangan cuma judulnya.</p>
+<div class="inti-bab"><b>Intinya</b><ul><li>ML Engineer membangun model.</li><li>AI Engineer membangun produk yang memakai model.</li><li>Batasnya lentur, lihat tugasnya.</li></ul></div>
+  </section>
+  <section data-id="1.3" data-judul="Apa itu LLM">
+
+<p><b>LLM (Large Language Model)</b> adalah model bahasa berukuran besar. Claude, GPT, dan Gemini termasuk keluarga ini.</p>
+<p>Cara kerja dasarnya sederhana untuk dibayangkan: <b>menebak potongan kata berikutnya</b>, menambahkannya ke kalimat, lalu menebak lagi. Diulang sampai jawabannya selesai.</p>
+<p>Mirip saran kata di keyboard HP, tapi jauh lebih pintar karena belajar dari teks yang sangat banyak dan memperhatikan seluruh konteks, bukan cuma satu dua kata terakhir.</p>
+<h3>Coba jadi modelnya</h3>
+<p>Pilih kata berikutnya (angkanya hanya ilustrasi):</p>
+<div class="ketik" id="ketik"></div><div class="peluang" id="peluang"></div><button class="tb" id="ulang">Ulangi</button>
+<p>Model tidak selalu mengambil pilihan teratas. Ada sedikit unsur acak (pengaturannya sering disebut <b>temperature</b>), makanya pertanyaan yang sama bisa dijawab dengan kalimat berbeda.</p>
+<h3>Kuat dan lemahnya</h3>
+<div class="kotak"><div><b>Biasanya kuat</b><br>Merangkum, menulis, menerjemahkan, menjelaskan, membantu menulis kode.</div><div><b>Perlu dibantu</b><br>Fakta terbaru, data pribadimu, hitungan panjang, hal yang sangat spesifik.</div></div>
+<h3>Halusinasi</h3>
+<p>Karena yang dipilih adalah yang <b>paling masuk akal</b>, bukan yang pasti benar, LLM bisa mengarang dengan nada yakin: judul buku yang tidak ada, angka yang salah, fungsi program yang tidak pernah dibuat.</p>
+<div class="contoh bagus"><small>Cara mengurangi</small>Beri sumbernya, izinkan model menjawab "tidak tahu", dan cek ulang hal yang penting.</div>
+<div class="inti-bab"><b>Intinya</b><ul><li>LLM menyusun jawaban potongan demi potongan.</li><li>Lancar bicara tidak sama dengan benar.</li><li>Fakta penting selalu dicek.</li></ul></div>
+  </section>
+  <section data-id="1.4" data-judul="Training dan inference">
+
+<p>Sebuah model punya dua masa hidup yang sangat berbeda.</p>
+<div class="kotak"><div><b>Training = masa belajar</b><br>Model membaca data dalam jumlah besar dan menyesuaikan angka-angka di dalamnya (disebut <b>parameter</b>). Lama, mahal, butuh banyak komputer.</div><div><b>Inference = masa dipakai</b><br>Model yang sudah jadi menerima permintaan dan menjawab. Ini yang terjadi setiap kali kamu chat.</div></div>
+<p>Seperti koki: bertahun-tahun belajar memasak itu training, memasak pesananmu malam ini itu inference.</p>
+<h3>Akibat penting</h3>
+<p><b>Ngobrol tidak otomatis membuat modelnya belajar.</b> Di dalam satu percakapan ia "ingat" karena riwayat obrolan dikirim ulang. Fitur memori di aplikasi biasanya berupa catatan yang ikut dikirim.</p>
+<p>Karena belajarnya berhenti di suatu waktu, model punya <b>knowledge cut-off</b>: kejadian sesudah itu tidak ia tahu, kecuali diberikan lewat pencarian atau dokumen.</p>
+<p>Apakah percakapanmu dipakai untuk melatih model berikutnya, itu tergantung aturan layanannya. Cek pengaturan privasinya.</p>
+<h3>Di mana AI Engineer berada?</h3>
+<p>Lebih banyak di <b>inference</b>. Tiga hal yang terus dipantau:</p>
+<table><tr><th>Hal</th><th>Pertanyaannya</th></tr><tr><td>Kecepatan</td><td>Berapa lama pengguna menunggu?</td></tr><tr><td>Biaya</td><td>Berapa harga tiap permintaan kalau dipakai ribuan orang?</td></tr><tr><td>Mutu</td><td>Seberapa sering jawabannya tepat?</td></tr></table>
+<div class="inti-bab"><b>Intinya</b><ul><li>Training membuat model, inference memakainya.</li><li>Chat tidak langsung melatih model.</li><li>Model tidak tahu kejadian setelah cut-off.</li></ul></div>
+  </section>
+  <section data-id="1.5" data-judul="AI dan AGI">
+
+<p><b>AI (Artificial Intelligence)</b> adalah istilah payung untuk program yang mengerjakan hal yang biasanya butuh kecerdasan: mengenali wajah, menerjemahkan, menulis, memberi rekomendasi.</p>
+<div class="alur"><div class="inti"><b>AI</b><br>payung besar</div><span>→</span><div><b>Machine Learning</b><br>belajar dari data</div><span>→</span><div><b>Deep Learning</b><br>pakai jaringan saraf berlapis</div><span>→</span><div><b>LLM</b><br>khusus bahasa</div></div>
+<p>Arah panah artinya "di dalamnya ada": tiap kotak adalah bagian dari kotak sebelumnya.</p>
+<h3>Lalu, AGI?</h3>
+<p><b>AGI (Artificial General Intelligence)</b> adalah gagasan tentang AI yang mampu menyamai manusia di hampir semua pekerjaan berpikir, termasuk mempelajari hal yang benar-benar baru.</p>
+<p><b>Definisinya belum disepakati.</b> Orang juga berbeda pendapat soal kapan, atau apakah, itu tercapai.</p>
+<h3>AI sekarang</h3>
+<p>Sudah pandai di banyak tugas, tapi kemampuannya tidak rata: bisa membantu soal rumit, lalu keliru di hal sederhana. Karena itu hasilnya perlu diawasi.</p>
+<div class="contoh bagus"><small>Sikap yang berguna</small>Jangan menunggu AGI dan jangan terbawa hype. Uji sendiri apa yang model sekarang bisa untuk kasusmu.</div>
+<div class="inti-bab"><b>Intinya</b><ul><li>LLM adalah salah satu bagian dari AI.</li><li>AGI masih diperdebatkan.</li><li>Bangun dengan kemampuan yang ada, dan uji.</li></ul></div>
+  </section>
+  <section data-id="1.6" data-judul="Istilah dasar">
+
+<p>Enam istilah ini akan muncul terus di bab berikutnya. Tidak perlu dihafal, cukup kenal. Klik kartunya.</p>
+<div class="kotak" id="istilah"></div>
+<h3>Semua istilah dalam satu cerita</h3>
+<p>Kamu membuat asisten untuk buku panduan kampus.</p>
+<ol><li>Buku panduannya dipotong-potong, tiap potongan diubah jadi <b>embedding</b>.</li><li>Mahasiswa mengetik pertanyaan. Itu bagian dari <b>prompt</b>.</li><li>Sistem mencari potongan yang maknanya mirip, lalu menyertakannya. Pola ini disebut <b>RAG</b>.</li><li>Semua teks yang dikirim dihitung dalam <b>token</b> dan harus muat di <b>context window</b>.</li><li>Kalau asistennya juga bisa mengecek jadwal dan membuat pengingat sendiri, ia sudah jadi <b>agent</b>.</li></ol>
+<h3>Soal token</h3>
+<p>Token bisa berupa satu kata, sepotong kata, atau tanda baca. Jumlahnya berbeda antar model, jadi untuk hitungan biaya pakai alat penghitung token dari penyedia modelnya.</p>
+<div class="inti-bab"><b>Intinya</b><ul><li>Prompt masuk, token dihitung, context window membatasi.</li><li>Embedding dan RAG menyambungkan dokumenmu.</li><li>Agent bisa bertindak, tidak cuma menjawab.</li></ul></div>
+  </section>
+  <section data-id="kuis" data-judul="Kuis bab 1">
+    <div class="soal" data-tanya="Kerjaan utama AI Engineer adalah…" data-pilih="Melatih model raksasa dari nol|Membuat produk dengan AI yang bekerja di dalamnya|Memakai chatbot untuk tugas sendiri" data-benar="1" data-kenapa="Melatih model itu wilayah ML; memakai chatbot sendiri baru level pengguna."></div>
+    <div class="soal" data-tanya="LLM menyusun jawaban dengan cara…" data-pilih="Mencari jawaban jadi di daftar|Menebak potongan kata berikutnya berulang kali|Bertanya ke manusia di belakang layar" data-benar="1" data-kenapa="Karena menebak, hasil penting perlu dicek."></div>
+    <div class="soal" data-tanya="Saat kamu chat dengan AI, yang sedang terjadi adalah…" data-pilih="Training|Inference|Fine-tuning" data-benar="1" data-kenapa="Modelnya sudah jadi dan sedang dipakai."></div>
+    <div class="soal" data-tanya="AI menjawab dengan yakin, tapi faktanya salah. Ini disebut…" data-pilih="Halusinasi|Embedding|Token" data-benar="0" data-kenapa="Terdengar yakin bukan berarti benar."></div>
+    <p id="skor"></p>
+  </section>
+  <section data-id="tugas" data-judul="Tugas praktik">
+    <p>Tulis <b>tiga aplikasi</b> yang kamu pakai. Untuk tiap aplikasi: ada fitur AI-nya? Kalau AI-nya dicabut, fungsi utamanya hilang atau tidak?</p>
+    <textarea id="tugas" placeholder="1. …"></textarea>
+    <p class="jelas">Tulisanmu tersimpan otomatis di browser ini.</p>
+  </section>
+</template>
+
+<script src="kursus-isi.js"></script>
+<script>
+const BAB = [
+  ['1','Pengenalan','#a78bfa',null],
+  ['2','Model siap pakai','#60a5fa',['Kelebihan dan batasan','Model populer','Context dan cut-off','API chat','Menulis prompt','Token dan biaya','Fine-tuning']],
+  ['3','Keamanan dan etika','#f87171',['Prompt injection','Privasi','Bias dan keadilan','Membatasi input dan output','Moderasi','Uji serangan']],
+  ['4','Model open source','#fbbf24',['Open vs closed','Hugging Face','Ollama','Transformers.js']],
+  ['5','Embeddings dan vector database','#34d399',['Apa itu embedding','Kegunaan','Model embedding','Vector database','Pencarian kemiripan']],
+  ['6','RAG','#22d3ee',['RAG vs fine-tuning','Chunking','Menyimpan embedding','Retrieval','Generation','LangChain dan LlamaIndex']],
+  ['7','AI Agent','#f472b6',['Apa itu agent','Kegunaan','ReAct','Tool calling','Membuat agent manual','SDK agent']],
+  ['8','Multimodal','#fb923c',['Memahami dan membuat gambar','Video','Suara ke teks','Teks ke suara','Menggabungkan dalam aplikasi']],
+  ['+','Alat bantu','#94a3b8',['AI code editor','Code completion']],
+];
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const el = (tag, kelas, teks) => { const d = document.createElement(tag); if (kelas) d.className = kelas; if (teks !== undefined) d.textContent = teks; return d; };
+let simpan = {tugas: ''};
+try { simpan = {...simpan, ...JSON.parse(localStorage.getItem('kursus-ai') || '{}')}; } catch {}
+const tulis = () => { try { localStorage.setItem('kursus-ai', JSON.stringify(simpan)); } catch {} };
+
+// semua pelajaran jadi satu daftar, supaya Sebelumnya/Berikutnya nyambung antar bab
+const SEMUA = [];
+function materi(bab, id, judul, html) { const m = el('section'); m.dataset.id = id; m.dataset.judul = judul; m.dataset.bab = bab; m.innerHTML = html; return m; }
+const aman = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+function dariIsi(no) {
+  const d = ISI[no];
+  return [...d.pelajaran.map(([judul, html], i) => materi(no, no + '.' + (i + 1), judul, html)),
+    materi(no, 'kuis' + no, 'Kuis bab ' + no, d.kuis.map(([t, benar, a, b, kenapa]) =>
+      `<div class="soal" data-tanya="${aman(t)}" data-pilih="${aman([benar, a, b].join('|'))}" data-benar="0" data-kenapa="${aman(kenapa)}"></div>`).join('') + '<p id="skor"></p>'),
+    materi(no, 'tugas' + no, 'Tugas praktik bab ' + no, `<p>${d.tugas}</p><textarea id="tugas" placeholder="Tulis di sini…"></textarea><p class="jelas">Tulisanmu tersimpan otomatis di browser ini.</p>`)];
+}
+let kini = -1;
+
+BAB.forEach(([no, judul, warna, subs]) => {
+  let milik = [];
+  if (no === '1') milik = [...$('#bab1').content.querySelectorAll('section')].map(m => { const c = m.cloneNode(true); c.dataset.bab = '1'; return c; });
+  else if (ISI[no]) milik = dariIsi(no);
+  const d = el('details', 'bab'); d.style.setProperty('--a', warna);
+  const s = el('summary'), jd = el('span', 'jd');
+  jd.append(el('b', '', judul), el('small', '', milik.length ? `${milik.length - 2} pelajaran · kuis · tugas` : subs.length + ' pelajaran'));
+  s.append(el('span', 'no', no), jd, el('span', milik.length ? 'status ada' : 'status', milik.length ? 'Mulai' : 'Segera'));
+  const isi = el('div', 'isi');
+  if (!milik.length) subs.forEach(t => isi.append(el('div', 'laci kosong', t)));
+  milik.forEach(m => {
+    const i = SEMUA.push(m) - 1; m.warna = warna; m.namaBab = judul;
+    const b = el('button', 'laci'); b.append(el('span', '', namaMateri(i)), el('span', 'panah', '›')); b.onclick = () => pindah(() => buka(i)); isi.append(b);
+  });
+  [...isi.children].forEach((x, i) => x.style.setProperty('--i', Math.min(i, 9)));
+  s.onclick = e => { if (!d.open) return; e.preventDefault(); d.classList.add('nutup'); setTimeout(() => { d.open = false; d.classList.remove('nutup'); }, 200); };
+  d.append(s, isi); $('#daftar').append(d);
+});
+
+function namaMateri(i) { const m = SEMUA[i]; return (/^\d\.\d/.test(m.dataset.id) ? m.dataset.id + ' ' : '') + m.dataset.judul; }
+
+// pindah halaman tanpa nambah riwayat browser, biar tombol Keluar di web utama tetap sekali klik
+const gerak = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function berurut(wadah) {   // anak-anaknya muncul satu per satu (dibatasi biar yang bawah nggak kelamaan)
+  [...wadah.children].forEach((x, i) => x.style.setProperty('--i', Math.min(i, 9)));
+  wadah.classList.remove('muncul'); void wadah.offsetWidth; wadah.classList.add('muncul');
+}
+let timerPindah;
+function pindah(ganti) {
+  const lama = $('#hal-materi').hidden ? $('#hal-daftar') : $('#hal-materi');
+  clearTimeout(timerPindah); lama.classList.add('keluar');
+  timerPindah = setTimeout(() => { lama.classList.remove('keluar'); ganti(); }, gerak ? 200 : 0);
+}
+function tampil(materi) {
+  $('#hal-daftar').hidden = materi; $('#hal-materi').hidden = !materi; document.body.classList.toggle('baca', materi); scrollTo(0, 0);
+  if (materi) { berurut($('#badan')); berurut($('#hal-materi')); } else berurut($('#hal-daftar'));
+}
+function tombol(id, label, i) {
+  const b = $(id), ada = i >= 0 && i < SEMUA.length; b.style.visibility = ada ? 'visible' : 'hidden';
+  if (ada) { b.replaceChildren(el('small', '', label), document.createTextNode(namaMateri(i))); b.onclick = () => pindah(() => buka(i)); }
+}
+function buka(i) {
+  kini = i; const m = SEMUA[i], pelajaran = /^\d\.\d/.test(m.dataset.id);
+  $('#hal-materi').style.setProperty('--a', m.warna);
+  $('#tag').textContent = `Bab ${m.dataset.bab} · ` + (pelajaran ? 'Pelajaran ' + m.dataset.id : m.namaBab);
+  $('#judul').textContent = m.dataset.judul;
+  const badan = $('#badan'); badan.replaceChildren(...m.cloneNode(true).childNodes);
+  pasang(badan, m.dataset.id);
+  tombol('#mundur', '← Materi sebelumnya', i - 1); tombol('#lanjut', 'Materi berikutnya →', i + 1);
+  tampil(true);
+}
+$('#semua').onclick = () => pindah(() => tampil(false));
+
+function pasang(akar, id) {
+  // soal pilihan
+  let dijawab = 0, betul = 0; const soal = akar.querySelectorAll('.soal');
+  soal.forEach(s => {
+    const kotak = el('div'), pil = s.dataset.pilih.split('|');
+    s.append(el('b', '', s.dataset.tanya), kotak);
+    let tombolBenar;
+    pil.map((p, i) => [Math.random(), p, i]).sort((a, b) => a[0] - b[0]).forEach(([, p, i]) => { const b = el('button', 'tb', p); if (i === +s.dataset.benar) tombolBenar = b; b.onclick = () => {
+      const benar = +s.dataset.benar;
+      [...kotak.children].forEach(x => x.disabled = true); tombolBenar.classList.add('benar'); if (i !== benar) b.classList.add('salah');
+      s.append(el('p', 'jelas', s.dataset.kenapa));
+      if (id.startsWith('kuis')) { dijawab++; betul += i === benar;
+        if (dijawab === soal.length) { akar.querySelector('#skor').textContent = `Skor: ${betul}/${dijawab}. Buka kuis lagi untuk mengulang.`; } }
+    }; kotak.append(b); });
+  });
+
+  // simulasi tebak kata
+  const ketik = akar.querySelector('#ketik');
+  if (ketik) {
+    const LANGKAH = [[['kopi', 62], ['teh', 27], ['batu', 1]], [['hangat', 48], ['di', 31], ['sambil', 12]], [['di teras.', 55], ['di kantor.', 30], ['di bulan.', 1]]];
+    let kalimat = [];
+    const gambar = () => {
+      ketik.textContent = ['Pagi ini aku minum', ...kalimat].join(' ') + (kalimat.length < LANGKAH.length ? ' ▌' : '');
+      const p = akar.querySelector('#peluang'); p.replaceChildren();
+      (LANGKAH[kalimat.length] || []).forEach(([kata, pct]) => {
+        const b = el('button', 'tb'), bar = el('i'); bar.style.width = pct + '%';
+        b.append(el('span', '', kata), bar, el('small', '', pct + '%')); b.onclick = () => { kalimat.push(kata); gambar(); }; p.append(b);
+      });
+    };
+    akar.querySelector('#ulang').onclick = () => { kalimat = []; gambar(); };
+    gambar();
+  }
+
+  // kartu istilah
+  const istilah = akar.querySelector('#istilah');
+  if (istilah) [['Token', 'Potongan teks yang dibaca model. Biaya API dihitung per token.'],
+    ['Prompt', 'Instruksi yang kamu tulis untuk AI.'],
+    ['Context window', 'Batas banyaknya teks yang bisa dipegang model sekaligus.'],
+    ['Embedding', 'Teks yang diubah jadi deretan angka supaya kemiripan maknanya bisa dihitung.'],
+    ['RAG', 'AI mencari dulu di dokumenmu, baru menjawab berdasarkan temuan itu.'],
+    ['Agent', 'AI yang bisa memilih langkah dan memakai alat untuk menyelesaikan tugas.']].forEach(([nama, arti]) => {
+    const b = el('button', 'kartu'), isi = el('span', '', 'klik untuk lihat');
+    b.append(el('b', '', nama), isi); b.onclick = () => { isi.textContent = b.classList.toggle('balik') ? arti : 'klik untuk lihat'; };
+    istilah.append(b);
+  });
+
+  const t = akar.querySelector('#tugas');
+  if (t) { t.value = simpan[id] || ''; t.oninput = () => { simpan[id] = t.value; tulis(); }; }
+}
+berurut($('#hal-daftar'));
+
+// musik fokus: disintesis di browser (tanpa file, tanpa hak cipta). Akor pelan + denting jarang. Default mati.
+const AKOR = [[48, 55, 64, 71], [45, 52, 60, 67], [41, 48, 57, 64], [43, 50, 59, 62]], DENTING = [72, 74, 76, 79, 81], LAMA = 8;
+const hz = n => 440 * 2 ** ((n - 69) / 12);
+function nada(ac, keluar, nomor, mulai, panjang, keras, tipe, naik) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = tipe; o.frequency.value = hz(nomor);
+  g.gain.setValueAtTime(0, mulai); g.gain.linearRampToValueAtTime(keras, mulai + naik); g.gain.exponentialRampToValueAtTime(.0001, mulai + panjang);
+  o.connect(g).connect(keluar); o.start(mulai); o.stop(mulai + panjang);
+}
+function birama(ac, keluar, ke, t) {
+  AKOR[ke % AKOR.length].forEach(n => { nada(ac, keluar, n, t, LAMA + 2, .11, 'sine', 2.5); nada(ac, keluar, n + .08, t, LAMA + 2, .03, 'triangle', 3); });
+  for (let i = 1; i < 8; i += 2) if (Math.random() < .6) nada(ac, keluar, DENTING[Math.random() * DENTING.length | 0], t + i, 2.5, .045, 'sine', .02);
+}
+function saluran(ac) {
+  const utama = ac.createGain(), saring = ac.createBiquadFilter(); saring.type = 'lowpass'; saring.frequency.value = 2200;
+  saring.connect(utama).connect(ac.destination); return {utama, saring};
+}
+let audio, jadwal;
+$('#musik').onclick = () => {
+  const b = $('#musik'), nyala = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', nyala); b.textContent = nyala ? '♪ Musik nyala' : '♪ Musik';
+  if (!nyala) { clearInterval(jadwal); const lama = audio; lama.utama.gain.setTargetAtTime(0, lama.ac.currentTime, .2); setTimeout(() => lama.ac.close(), 900); return; }
+  const ac = new AudioContext(), {utama, saring} = saluran(ac); audio = {ac, utama};
+  utama.gain.setValueAtTime(0, ac.currentTime); utama.gain.linearRampToValueAtTime(.7, ac.currentTime + 1.5);
+  let ke = 0, berikut = ac.currentTime + .1;
+  const isi = () => { while (berikut < ac.currentTime + 3) { birama(ac, saring, ke++, berikut); berikut += LAMA; } };
+  isi(); jadwal = setInterval(isi, 1000);
+};
+</script>
+</body></html>

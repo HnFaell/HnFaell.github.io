@@ -195,6 +195,12 @@
     .k-tinggi{grid-area:1/1/11/2} .k-besar{grid-area:11/1/19/2} .k-lebar{grid-area:19/1/25/2}
     .k-besar em{margin-top:auto}
   }
+  /* kartu e-Course di beranda (2026-12-17): kolom ketiga di layar lebar, baris sendiri di HP */
+  @media(min-width:761px){.bento{grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,2fr)} .k-tinggi.k-kursus{grid-area:1/3/25/4}}
+  @media(max-width:760px){
+    .bento{grid-template-rows:repeat(32,minmax(0,1fr));height:max(760px,100cqh - 80px)}
+    .k-tinggi.k-kursus{grid-area:19/1/27/2;margin-top:8px} .k-lebar{grid-area:27/1/33/2}
+  }
   /* e-Book, Game, Jasa = gaya beranda */
   #atas{background:#06101eb3}
   #ebook,#game{display:flex;overflow-y:auto}
@@ -249,12 +255,13 @@
     <div class="bento">
       <button class="ubin k-tinggi" data-main="catur"><span class="isi"><img src="ebook/sampul-catur.jpg" alt="" draggable="false"><u>↗</u></span><span class="batang"><span><small>Game</small><b>Catur.io</b></span><em>Main</em></span></button>
       <button class="ubin k-besar" data-baca><span class="teks"><small>e-Book</small><b>4 Pilar Jago AI</b><i>Model, Prompt, Skills, dan MCP. Gratis.</i><em>Baca</em></span><img class="buku-img" src="ebook/sampul.jpg" alt="" draggable="false"></button>
+      <button class="ubin k-tinggi k-kursus" data-kursus><span class="isi"><img src="ebook/sampul-kursus.svg" alt="" draggable="false"><u>↗</u></span><span class="batang"><span><small>e-Course</small><b>AI Engineer</b></span><em>Mulai</em></span></button>
       <button class="ubin k-lebar" data-jasa><span class="teks"><small>Jasa</small><b>Web Portofolio</b><i>Semua karya kamu dalam satu link.</i></span><span class="layar"><img src="media/contoh.jpg" alt="" draggable="false"><em>Liat detail</em></span></button>
     </div>
   </div>
   <div id="nav-geser"><button data-arah="-1" aria-label="Sebelumnya">‹</button><span><i></i></span><button data-arah="1" aria-label="Berikutnya">›</button></div>
 </main>
-<section id="ebook" class="daftar hidden"><div class="papan"><button class="ubin k-besar satu " data-baca><span class="teks"><small>e-Book</small><b>4 Pilar Jago AI</b><i>Model, Prompt, Skills, dan MCP. Gratis.</i><em>Baca</em></span><img class="buku-img" src="ebook/sampul.jpg" alt="" draggable="false"></button></div></section>
+<section id="ebook" class="daftar hidden"><div class="papan"><button class="ubin k-besar satu " data-baca><span class="teks"><small>e-Book</small><b>4 Pilar Jago AI</b><i>Model, Prompt, Skills, dan MCP. Gratis.</i><em>Baca</em></span><img class="buku-img" src="ebook/sampul.jpg" alt="" draggable="false"></button><button class="ubin k-besar satu" data-kursus><span class="teks"><small>e-Course</small><b>Jadi AI Engineer</b><i>Belajar per bab: coba, kuis, praktik. Gratis.</i><em>Mulai</em></span><img class="buku-img" src="ebook/sampul-kursus.svg" alt="" draggable="false"></button></div></section>
 <section id="game" class="daftar hidden"><div class="papan"><button class="ubin k-besar satu " data-main="catur"><span class="teks"><small>Game</small><b>Catur.io</b><i>Catur klasik lawan komputer. Santai aja.</i><em>Main</em></span><img class="buku-img" src="ebook/sampul-catur.jpg" alt="" draggable="false"></button></div></section>
 <section id="jasa" class="daftar hidden"><div class="isi-bawah">
   <div id="daftarJasa"><div class="papan"><button class="ubin k-besar satu lanskap" id="bukaPorto"><span class="teks"><small>Jasa</small><b>Web Portofolio</b><i>Semua karya kamu dalam satu link.</i><em>Liat detail</em></span><span class="layar"><img src="media/contoh.jpg" alt="" draggable="false"></span></button></div></div>
@@ -304,7 +311,7 @@
 const $ = s => document.querySelector(s);
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let terbuka = false;
-const tombol = ["Beranda", "e-Book", "Game", "Jasa", "Portofolio", "Keluar"].map(nama => {
+const tombol = ["Beranda", "e-Learning", "Game", "Jasa", "Portofolio", "Keluar"].map(nama => {
   const t = document.createElement("button"); t.textContent = nama; t.onclick = () => ke(nama); $("#atas").append(t); return t;
 });
 // browser cuma ngizinin full screen kalau dipanggil langsung dari klik / Enter
@@ -338,12 +345,12 @@ function catat(nama){
   else if (history.state.h !== nama) history.pushState({h:nama}, "");
 }
 addEventListener("popstate", e => {
-  const s = e.state || {h:"Beranda"}, h = {Main:"Game", Baca:"e-Book"}[s.h] ?? s.h;
+  const s = e.state || {h:"Beranda"}, h = {Main:"Game", Baca:"e-Learning"}[s.h] ?? s.h;
   ke(h, true); if (h === "Jasa") detailJasa(!!s.d);
 });
 function ke(nama, dariRiwayat){
   if (nama === "Keluar") return location.reload();   // balik ke beranda, Porto kekunci lagi
-  const id = {Beranda: "beranda", "e-Book": "ebook", Game: "game", Jasa: "jasa", Main: "main-game", Baca: "main-game"}[nama] ?? (terbuka ? "porto" : "kunci");
+  const id = {Beranda: "beranda", "e-Learning": "ebook", Game: "game", Jasa: "jasa", Main: "main-game", Baca: "main-game"}[nama] ?? (terbuka ? "porto" : "kunci");
   for (const x of ["beranda", "ebook", "game", "jasa", "main-game", "kunci", "porto"]) $("#" + x).classList.toggle("hidden", x !== id);
   if (id !== "main-game") { $("#main-game").replaceChildren(); diamIntro(); }
   $("#keluarMain").classList.toggle("hidden", id !== "main-game");
@@ -359,7 +366,7 @@ function ke(nama, dariRiwayat){
   $(".kopi-btn").classList.toggle("hidden", !["beranda","ebook","game","jasa"].includes(id));
   const laut = ["beranda","ebook","game","jasa"].includes(id);
   $("#ombak").classList.toggle("hidden", !laut); $("#waktu").classList.toggle("hidden", !laut); $("#gerigi").classList.toggle("hidden", !laut); bukaSetel(false);
-  tombol.forEach(t => t.classList.toggle("aktif", t.textContent === (nama === "Main" ? "Game" : nama === "Baca" ? "e-Book" : nama)));
+  tombol.forEach(t => t.classList.toggle("aktif", t.textContent === (nama === "Main" ? "Game" : nama === "Baca" ? "e-Learning" : nama)));
   if (id === "kunci") { $("#sandi").focus(); muatData().catch(() => {}); }
   if (!dariRiwayat) catat(nama);
 }
@@ -393,6 +400,9 @@ $("#form").onsubmit = async e => {
 // [nomor, judul, warna sampul, ada gambar]
 document.querySelectorAll("[data-rak]").forEach(x => x.innerHTML = `<div class="buku"><div class="sampul" style="--w:#2a1f4a"><img src="ebook/sampul.jpg" alt="Sampul 4 Pilar Jago AI" draggable="false"></div><b>4 Pilar Jago AI</b><button data-baca>Baca gratis</button></div>`);
 document.querySelectorAll("[data-game]").forEach(x => x.innerHTML = `<div class="buku"><div class="sampul"><img src="ebook/sampul-catur.jpg" alt="Sampul Catur.io" draggable="false"></div><b>Catur.io</b><button data-main="catur">Main sekarang</button></div>`);
+document.querySelectorAll("[data-kursus]").forEach(b => b.onclick = () => {
+  ke("Baca"); const f = document.createElement("iframe"); f.src = "ebook/kursus.html"; f.title = "e-Course Jadi AI Engineer"; f.onload = () => f.contentWindow.focus(); $("#main-game").replaceChildren(f);
+});
 document.querySelectorAll("[data-baca]").forEach(b => b.onclick = () => {
   ke("Baca"); const f = document.createElement("iframe"); f.src = "ebook/4-pilar.html"; f.title = "e-Book 4 Pilar Jago AI"; f.onload = () => f.contentWindow.focus(); $("#main-game").replaceChildren(f);
 });

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 567" width="400" height="567" font-family="Inter,system-ui,sans-serif">
+<rect width="400" height="567" fill="#0c111b"/>
+<rect x="34" y="40" width="34" height="4" fill="#4f8cff"/>
+<text x="34" y="72" font-size="12" font-weight="600" letter-spacing="4" fill="#8b97ad">E-COURSE</text>
+<g font-size="54" font-weight="800" fill="#f5f7fb" letter-spacing="-1"><text x="32" y="142">AI</text><text x="32" y="200">Engineer</text></g>
+<text x="34" y="234" font-size="14" fill="#a9b3c7">Membangun produk berbasis AI,</text>
+<text x="34" y="255" font-size="14" fill="#a9b3c7">dari dasar sampai agent.</text>
+<g stroke="#4f8cff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M164 302v-18M164 462v18"/><path d="M188 302v-18M188 462v18"/><path d="M212 302v-18M212 462v18"/><path d="M236 302v-18M236 462v18"/><path d="M120 346h-18M280 346h18"/><path d="M120 370h-18M280 370h18"/><path d="M120 394h-18M280 394h18"/><path d="M120 418h-18M280 418h18"/><rect x="120" y="302" width="160" height="160" rx="30" fill="#111a2b"/></g><text x="200" y="408" font-size="76" font-weight="800" fill="#f5f7fb" text-anchor="middle">AI</text>
+<line x1="34" y1="506" x2="366" y2="506" stroke="#2a3447"/>
+<text x="34" y="534" font-size="13" font-weight="600" fill="#f5f7fb">8 bab</text>
+<text x="366" y="534" font-size="13" fill="#8b97ad" text-anchor="end">@hnfael</text></svg>
