@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Kajarta</title>
+<style>
+html,body{margin:0;overflow:hidden;background:#a9d8f2;font-family:Archivo,system-ui,sans-serif;color:#fff}
+canvas{display:block}
+#mini{position:fixed;left:14px;top:14px;width:150px;height:150px;border-radius:12px;border:2px solid #fff;box-shadow:0 4px 16px #0006}
+#tempat{position:fixed;left:50%;top:28px;transform:translateX(-50%);background:#1c2b4fdd;border:2px solid #fff;border-radius:12px;padding:8px 22px;font-weight:800;font-size:22px;transition:opacity .25s;opacity:0}
+#jam{position:fixed;right:12px;top:28px;background:#1c2b4fcc;border:2px solid #fff;border-radius:10px;padding:4px 12px;font-weight:800;font-size:18px}
+#fps{position:fixed;right:12px;top:10px;font-size:12px;text-shadow:0 1px 4px #000}
+#buka{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#10183088;cursor:pointer;text-align:center}
+#buka h1{margin:0;font-size:84px;font-weight:900}
+#buka p{margin:8px 0;font-size:20px;line-height:1.7}
+#log{display:none}
+#bidik{position:fixed;left:50%;top:50%;width:14px;height:14px;margin:-9px 0 0 -9px;border:2px solid #fffa;border-radius:50%;box-shadow:0 0 4px #000a;pointer-events:none}
+#bidik.siap{border-color:#3ff0c8;width:20px;height:20px;margin:-12px 0 0 -12px}
+#angin{position:fixed;inset:0;opacity:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 50%,#fff0 0 3deg,#fff9 3.4deg,#fff0 3.9deg 9deg);-webkit-mask:radial-gradient(ellipse at center,#0000 38%,#000 90%);mask:radial-gradient(ellipse at center,#0000 38%,#000 90%)}
+body.sinema :is(#mini,#jam,#fps,#bidik,#tempat,#buka,#angin){display:none!important}
+</style></head>
+<body>
+<div id="angin"></div><div id="bidik"></div><div id="tempat"></div><div id="fps"></div><div id="jam"></div><canvas id="mini" width="440" height="440"></canvas>
+<div id="buka"><h1>KAJARTA</h1><p><b>Klik buat mulai</b></p><p><b>Tahan klik kiri / kanan</b>: kait &amp; terbang &nbsp;·&nbsp; dua-duanya: ngebut<br>W A S D jalan &nbsp;·&nbsp; Mouse arah hadap &nbsp;·&nbsp; Space lompat<br><b>Shift lari</b> &nbsp;·&nbsp; Scroll jauh/dekat kamera &nbsp;·&nbsp; R balik ke Home &nbsp;·&nbsp; <b>T loncat waktu</b> &nbsp;·&nbsp; M matikan suara &amp; musik &nbsp;·&nbsp; Esc lepas mouse</p></div>
+<div id="log"></div>
+<script src="intro.js"></script>
+<script>
+// HP / layar sentuh belum didukung: game tidak diunduh, cukup beri tahu
+if (matchMedia('(pointer:coarse)').matches && !document.querySelectorAll('#mini,#bidik,#jam').forEach((e) => (e.style.display = 'none'))) document.getElementById('buka').innerHTML = '<h1 style="font-size:52px">KAJARTA</h1><p style="padding:0 28px">Game ini dimainkan pakai <b>mouse &amp; keyboard</b>.<br>Buka lewat laptop atau PC, ya.</p>';
+else { const s = document.createElement('script'); s.src = 'game.js'; document.body.appendChild(s); }
+</script>
+</body></html>
