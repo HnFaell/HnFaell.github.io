@@ -21,5 +21,10 @@ body.sinema :is(#mini,#jam,#fps,#bidik,#tempat,#buka,#angin){display:none!import
 <div id="buka"><h1>KAJARTA</h1><p><b>Klik buat mulai</b></p><p><b>Tahan klik kiri / kanan</b>: kait &amp; terbang &nbsp;·&nbsp; dua-duanya: ngebut<br>W A S D jalan &nbsp;·&nbsp; Mouse arah hadap &nbsp;·&nbsp; Space lompat<br><b>Shift lari</b> &nbsp;·&nbsp; Scroll jauh/dekat kamera &nbsp;·&nbsp; R balik ke Home &nbsp;·&nbsp; <b>T loncat waktu</b> &nbsp;·&nbsp; M matikan suara &amp; musik &nbsp;·&nbsp; Esc lepas mouse</p></div>
 <div id="log"></div>
 <script src="intro.js"></script>
-<script src="game.js"></script>
+<script>
+if (matchMedia('(pointer:coarse)').matches) {
+  document.getElementById('buka').innerHTML = '<h1>KAJARTA</h1><p>Ini versi <b>PC</b> (mouse &amp; keyboard).<br>Di HP, mainkan <b>Kajarta Mobile</b>, ya.</p>';
+  ['mini', 'bidik', 'jam'].forEach((id) => (document.getElementById(id).style.display = 'none'));
+} else document.write('<script src="game.js"><\/script>');
+</script>
 </body></html>
