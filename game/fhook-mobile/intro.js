@@ -1,4 +1,4 @@
-// intro Kajarta Mobile: sederhana ala Catur.io (CSS saja, ringan di HP). Ketuk = lewati.
+// intro FHook Mobile: sederhana ala Catur.io (CSS saja, ringan di HP). Ketuk = lewati.
 (() => {
   if (new URLSearchParams(location.search).has('uji')) return;
   const el = document.createElement('div');
@@ -40,6 +40,6 @@
   }
   // tunggu kota selesai dibangun supaya animasinya tidak patah
   const mulaiTunggu = performance.now();
-  const tunggu = () => (function cek() { if (window.sinemaKajarta || !document.querySelector('script[src^="game"]') || performance.now() - mulaiTunggu > 15000) requestAnimationFrame(() => requestAnimationFrame(jalan)); else setTimeout(cek, 60); })();
+  const tunggu = () => (function cek() { if (window.sinemaFHook || !document.querySelector('script[src^="game"]') || performance.now() - mulaiTunggu > 15000) requestAnimationFrame(() => requestAnimationFrame(jalan)); else setTimeout(cek, 60); })();
   document.readyState === 'complete' ? tunggu() : addEventListener('load', tunggu);
 })();
