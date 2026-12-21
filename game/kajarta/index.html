@@ -21,9 +21,5 @@ body.sinema :is(#mini,#jam,#fps,#bidik,#tempat,#buka,#angin){display:none!import
 <div id="buka"><h1>KAJARTA</h1><p><b>Klik buat mulai</b></p><p><b>Tahan klik kiri / kanan</b>: kait &amp; terbang &nbsp;·&nbsp; dua-duanya: ngebut<br>W A S D jalan &nbsp;·&nbsp; Mouse arah hadap &nbsp;·&nbsp; Space lompat<br><b>Shift lari</b> &nbsp;·&nbsp; Scroll jauh/dekat kamera &nbsp;·&nbsp; R balik ke Home &nbsp;·&nbsp; <b>T loncat waktu</b> &nbsp;·&nbsp; M matikan suara &amp; musik &nbsp;·&nbsp; Esc lepas mouse</p></div>
 <div id="log"></div>
 <script src="intro.js"></script>
-<script>
-// HP / layar sentuh belum didukung: game tidak diunduh, cukup beri tahu
-if (matchMedia('(pointer:coarse)').matches && !document.querySelectorAll('#mini,#bidik,#jam').forEach((e) => (e.style.display = 'none'))) document.getElementById('buka').innerHTML = '<h1 style="font-size:52px">KAJARTA</h1><p style="padding:0 28px">Game ini dimainkan pakai <b>mouse &amp; keyboard</b>.<br>Buka lewat laptop atau PC, ya.</p>';
-else { const s = document.createElement('script'); s.src = 'game.js'; document.body.appendChild(s); }
-</script>
+<script src="game.js"></script>
 </body></html>

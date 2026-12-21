@@ -229,6 +229,7 @@
     .acak .teks b{font-size:18px} .acak .rebah .gbr{flex-basis:44%}
   }
   @media(prefers-reduced-motion:reduce){.acak .ubin{animation:none}}
+  @media(pointer:coarse){#keluarMain.di-kajarta{bottom:auto;top:10px;left:120px;padding:6px 12px}}
   /* e-Book, Game, Layanan = gaya beranda */
   #atas{background:#06101eb3}
   #ebook,#game{display:flex;overflow-y:auto}
@@ -383,7 +384,7 @@ function ke(nama, dariRiwayat){
   for (const x of ["beranda", "ebook", "game", "jasa", "main-game", "kunci", "porto"]) $("#" + x).classList.toggle("hidden", x !== id);
   if (id !== "main-game") { $("#main-game").replaceChildren(); diamIntro(); }
   $("#keluarMain").classList.toggle("hidden", id !== "main-game");
-  $("#keluarMain").classList.toggle("di-catur", nama === "Main");
+  $("#keluarMain").classList.toggle("di-catur", nama === "Main" && !!$("#main-game iframe[src*='game/catur']"));
   if (id === "main-game") $("#keluarMain").onclick = () => { const w = $("#main-game iframe")?.contentWindow; nama === "Main" && $("#main-game iframe")?.src.includes("game/catur/") ? w?.postMessage("ke-menu", "*") : history.back(); };
   const diPorto = id === "porto";
   document.body.classList.toggle("penuh", diPorto || nama === "Main");   // main game: top bar disembunyikan
@@ -462,7 +463,8 @@ $("#kopi").onclick = e => { if (e.target === $("#kopi")) $("#kopi").close(); };
 document.querySelectorAll("[data-jasa]").forEach(b => b.onclick = () => { ke("Layanan"); history.replaceState({h:"Layanan", d:1}, ""); detailJasa(true); });
 document.querySelectorAll("[data-ke]").forEach(b => b.onclick = () => ke(b.dataset.ke));
 document.querySelectorAll("[data-main]").forEach(b => b.onclick = () => {
-  ke("Main"); const f = document.createElement("iframe"); f.src = `game/${b.dataset.main}/index.html?v=16`; f.title = "Game"; f.allow = "autoplay"; $("#main-game").replaceChildren(f);
+  ke("Main"); const f = document.createElement("iframe"); f.src = `game/${b.dataset.main}/index.html?v=16`; f.title = "Game"; f.allow = "autoplay; fullscreen"; $("#main-game").replaceChildren(f);
+  const kj = b.dataset.main === "kajarta"; $("#keluarMain").classList.toggle("di-catur", !kj); $("#keluarMain").classList.toggle("di-kajarta", kj);
   const ac = b.dataset.main === "catur" && localStorage.getItem("catur-suara") !== "0" ? new AudioContext() : null;
   if (b.dataset.main === "kajarta") acKajarta = new AudioContext();
   f.onload = () => { f.contentWindow.focus(); if (ac) suaraIntro(ac); };
