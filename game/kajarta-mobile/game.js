@@ -3841,7 +3841,7 @@ body.hp{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touc
 #jalan i{width:42%;height:42%;border-radius:50%;background:#ffffffd0;box-shadow:0 2px 8px #0008;pointer-events:none}
 #lompat{width:var(--l);height:var(--l);right:calc(var(--s) + var(--k) + 34px);bottom:var(--b)}
 .kecil{width:40px;height:40px;border-width:2px;font-size:18px;top:12px}
-body.hp{--k:min(50vh,27vw,216px);--j:min(21vh,88px);--l:min(14vh,58px);--s:max(18px,env(safe-area-inset-left));--b:max(16px,env(safe-area-inset-bottom))}
+body.hp{--k:min(39vh,21vw,170px);--j:min(21vh,88px);--l:min(14vh,58px);--s:max(18px,env(safe-area-inset-left));--b:max(16px,env(safe-area-inset-bottom))}
 body.hp #mini{width:96px;height:96px;left:max(12px,env(safe-area-inset-left));top:10px}
 body.hp :is(#fps,#jam){display:none} body.hp #tempat{top:8px;font-size:16px;padding:5px 14px}
 body.hp #buka{z-index:6;padding:0 20px} body.hp #buka h1{font-size:54px} body.hp #buka p{font-size:15px;margin:5px 0}
