@@ -19,7 +19,7 @@
     <svg class="kait" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:18%;top:18%;width:64%;height:64%;box-sizing:border-box;padding:6%;border-radius:50%;background:#f0a94a;border:5px solid #fff;opacity:0;box-shadow:0 14px 24px #000a">
       <g transform="rotate(40 24 24)"><circle cx="24" cy="42" r="3.5"/><path d="M24 38V9M9 25C9 14 15 10 24 10S39 14 39 25M5 22l4 5 6-3M43 22l-4 5-6-3M20 9l4-6 4 6"/></g></svg>
   </div>
-  <h1 style="z-index:1;text-shadow:0 4px 18px #000c;margin:0;color:#fff;font:800 min(13vw,13vh,62px)/1.2 Poppins,system-ui,sans-serif;opacity:0">Kajarta<em style="font-style:normal;color:#f0a94a">.</em></h1>
+  <h1 style="z-index:1;text-shadow:0 4px 18px #000c;margin:0;color:#fff;font:800 min(13vw,13vh,62px)/1.2 Poppins,system-ui,sans-serif;opacity:0">FHook<em style="font-style:normal;color:#f0a94a">.</em></h1>
   <small style="position:absolute;z-index:1;bottom:12px;color:#fff;text-shadow:0 1px 4px #000;font:600 12px system-ui">ketuk buat lewati</small>`;
   document.body.appendChild(el);
   let selesai = false;
