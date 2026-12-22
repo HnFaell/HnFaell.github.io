@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Jarak</title><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#5a4a9c">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#5a4a9c;color:#3a2238;font:600 16px/1.4 'Nunito','Quicksand',system-ui,'Segoe UI',sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+canvas{display:block;position:fixed;inset:0;touch-action:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #4f7fd0;outline-offset:2px}
+.kartu{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto;background:#fff6e4;border:3px solid #3a2238;border-radius:20px;box-shadow:0 6px 0 #3a2238;padding:20px;display:none;flex-direction:column;gap:12px}
+body[data-layar=lobi] #lobi,body[data-layar=tunggu] #tunggu{display:flex}
+h1{position:fixed;top:max(5vh,20px);left:0;right:0;margin:0;text-align:center;font-size:clamp(58px,17vmin,130px);line-height:.95;font-weight:900;letter-spacing:.06em;color:#fff6e4;text-shadow:0 5px 0 #3a2238;pointer-events:none}
+body::before{content:'';position:fixed;z-index:0;inset:0 0 auto;height:44vh;background:linear-gradient(#3d2f78e6,#3d2f7800);pointer-events:none;opacity:0}body[data-layar=lobi]::before{opacity:1}
+#tuju{position:absolute;left:0;top:0;width:44px;height:44px;border:3px solid #3a2238;border-radius:50%;background:#efb54a}#tuju::after{content:'';position:absolute;left:14px;top:9px;border:10px solid transparent;border-left:15px solid #3a2238;border-right:0}
+h1 small{display:block;font-size:17px;letter-spacing:0;font-weight:700;text-shadow:0 2px 0 #3a223899;margin-top:12px}
+body:not([data-layar=lobi]) h1{display:none}
+h2{margin:0;font-size:22px;font-weight:900}p{margin:0}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dua button{border:3px solid #3a2238;border-radius:14px;background:#fff;padding:10px;text-align:left;line-height:1.25}.dua b{display:block;font-size:19px;font-weight:900}.dua span{font-size:13.5px}
+.dua [data-pilih=fael][aria-pressed=true]{background:#26396a;color:#fff}.dua [data-pilih=acha][aria-pressed=true]{background:#E46F9E;color:#2d0f1e}
+.besar{border:3px solid #3a2238;border-radius:14px;background:#efb54a;padding:13px;font-weight:900;font-size:18px;box-shadow:0 4px 0 #3a2238}.besar:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2238}
+form{display:flex;gap:8px}form input{flex:1;min-width:0;border:3px solid #3a2238;border-radius:14px;background:#fff;padding:10px 12px;text-transform:uppercase;letter-spacing:.12em;font-weight:900}form input::placeholder{letter-spacing:0;text-transform:none;font-weight:600;color:#7d6878}form button{border:3px solid #3a2238;border-radius:14px;background:#fff;padding:0 18px;font-weight:900}
+.polos{background:none;border:0;padding:8px;text-decoration:underline;text-underline-offset:3px}
+#undang{display:flex;gap:14px;align-items:center}#qr{width:138px;flex:none;border:3px solid #3a2238;border-radius:12px;overflow:hidden;background:#fff}#qr svg{display:block;width:100%;height:auto}
+#kode{font-size:29px;font-weight:900;letter-spacing:.1em}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}body[data-layar=main] #hud{display:block}#hud button,#hud input,#hud textarea{pointer-events:auto}
+#papan{position:absolute;top:max(8px,env(safe-area-inset-top));left:8px;background:#3a2238;color:#fff6e4;border-radius:14px;padding:8px 13px;line-height:1.05}#nomor{font-size:22px;font-weight:900}#sinyal{font-size:12.5px;margin-top:3px;white-space:nowrap}#sinyal.jelek{color:#ffc46b}
+#menu{position:absolute;top:max(8px,env(safe-area-inset-top));right:8px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}#menu button,#kata button{border:2.5px solid #3a2238;background:#fff6e4;border-radius:12px;min-height:44px;padding:0 13px;font-weight:800;font-size:14.5px}#menu button:not(#titik){display:none}#menu.buka button:not(#titik){display:block}
+#bawah{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px;padding:0 8px;flex-wrap:wrap}#kata{display:flex;gap:6px}#kata button{padding:0 11px}#kata button:active{background:#efb54a}
+#ketik{display:flex;pointer-events:none}#ketik input{pointer-events:auto;width:150px;min-height:44px;border:2.5px solid #3a2238;border-radius:12px;background:#fff;padding:0 12px;text-transform:none;letter-spacing:0;font-weight:700}
+@media (max-width:480px){#kata button{font-size:13px;padding:0 9px}#kata button:nth-child(n+3){display:none}#bawah{flex-wrap:nowrap}#ketik,#ketik input{flex:1;min-width:0}}
+.gel{position:absolute;left:0;top:0;background:#fff;border:3px solid #3a2238;border-radius:14px;padding:4px 12px;font-weight:900;opacity:0;transition:opacity .15s;max-width:min(260px,70vw);width:max-content;overflow-wrap:anywhere;text-align:center}.gel.fael{border-color:#26396a}.gel.acha{border-color:#c94f82}.gel.ada{opacity:1}
+#toast{position:fixed;top:92px;left:50%;transform:translate(-50%,-14px);background:#3a2238;color:#fff6e4;padding:9px 16px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}#toast.ada{opacity:1;transform:translate(-50%,0)}
+.lembar{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,130%);visibility:hidden;transition:transform .5s cubic-bezier(.2,1.3,.4,1),visibility .5s;width:min(400px,calc(100vw - 24px));background:#fff6e4;border:3px solid #3a2238;border-radius:20px;box-shadow:0 6px 0 #3a2238;padding:18px;display:flex;flex-direction:column;gap:11px}.lembar.ada{transform:translate(-50%,0);visibility:visible}
+.lembar form{flex-direction:column}.lembar textarea{font:inherit;border:3px solid #3a2238;border-radius:14px;background:#fff;padding:11px;height:92px;resize:none;color:inherit;user-select:text;-webkit-user-select:text}.lembar .besar{padding:13px}#suratDia{font-size:19px;font-weight:800;background:#fff;border:3px dashed #c94f82;border-radius:14px;padding:14px;overflow-wrap:anywhere;white-space:pre-wrap;max-height:34vh;overflow:auto;pointer-events:auto}
+body:has(.lembar.ada) #bawah{visibility:hidden}
+@media (min-width:900px) and (min-height:521px){h1{left:6vw;right:auto;top:11vh;text-align:left;font-size:120px}body::before{inset:0 auto 0 0;width:60vw;height:auto;background:linear-gradient(90deg,#3d2f78d9,#3d2f7800)}.kartu{left:6vw;transform:none;bottom:9vh}body[data-layar=tunggu]::before{opacity:1}}
+@media (max-height:520px){h1{font-size:44px;left:20px;right:auto;text-align:left}.kartu{left:auto;right:14px;transform:none;bottom:10px;padding:14px;gap:9px}}
+</style></head>
+<body data-layar="lobi">
+<h1>JARAK<small>Naik berdua, dari tempat masing-masing.</small></h1>
+<div class="kartu" id="lobi"><h2>Kamu siapa?</h2>
+<div class="dua"><button data-pilih="fael" aria-pressed="true"><b>Fael</b><span>Bawa kait</span></button><button data-pilih="acha" aria-pressed="false"><b>Acha</b><span>Bawa payung</span></button></div>
+<button class="besar" id="terus" hidden></button><button class="besar" id="buat">Bikin room baru</button>
+<form id="gabung"><input id="isi" placeholder="Punya kode?" aria-label="Kode room" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Masuk</button></form></div>
+<div class="kartu" id="tunggu"><h2 id="judulTunggu"></h2><div id="undang"><div id="qr"></div><div><p>Scan dari HP satunya, atau ketik kode ini:</p><div id="kode"></div></div></div><button class="besar" id="salin">Kirim link</button><p id="st" role="status"></p><button class="polos keluar">Batal</button></div>
+<div id="hud"><div id="papan"><div id="nomor"></div><div id="sinyal"></div></div>
+<div id="menu"><button id="titik" aria-expanded="false">Menu</button><button id="ulang">Ulang lantai ini</button><button id="bisu"></button><button class="keluar">Keluar</button></div>
+<div id="bawah"><div id="kata"></div><form id="ketik"><input id="isiKata" placeholder="Ketik…" aria-label="Ketik pesan" maxlength="80" autocomplete="off" enterkeyhint="send"></form></div>
+<div id="suratku" class="lembar"><h2>Tulis pesan buat <span id="untuk"></span></h2><p>Baru kebuka di lantai 10.</p><form id="formSurat"><textarea id="isiSurat" maxlength="300" aria-label="Isi pesan"></textarea><button class="besar">Kunci pesannya</button></form></div>
+<div id="tamat" class="lembar"><h2 id="dariSiapa"></h2><div id="suratDia"></div><button class="besar" id="lanjut">Naik lagi dari lantai 1</button></div></div>
+<div id="toast" role="status"></div>
+<script src="game.js?v=db5d4b77"></script></body></html>
