@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Mode Training</title><meta name="robots" content="noindex,nofollow">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+html,body{margin:0;overflow:hidden;background:#9fd8d2;font-family:system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas,#foto{display:block;width:100vw;height:100vh}
+#tirai{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 55%,#0b1c2a22,#06131fd0);pointer-events:none;opacity:0}
+#kilat{position:fixed;inset:0;background:#eafff9;pointer-events:none;opacity:0}
+.angka{position:fixed;transform:translate(-50%,-50%);font-weight:900;font-size:24px;text-shadow:0 2px 0 #0b3b38,0 0 8px #0006;pointer-events:none}
+.angka.besar{font-size:54px;color:#c9fff1}
+#atas{position:fixed;left:14px;top:12px;font-size:13px;line-height:1.7;text-shadow:0 1px 3px #000a;pointer-events:none}
+#total{position:fixed;right:18px;top:14px;text-align:right;font-weight:800;font-size:28px;text-shadow:0 2px 4px #0008;pointer-events:none}
+#total small{display:block;font-size:12px;font-weight:600}
+#tombol{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:14px;width:240px;height:196px}
+.t{position:absolute;border-radius:50%;border:2px solid #ffffffcc;background:#0d3b3a88;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;text-align:center;overflow:hidden;cursor:pointer;line-height:1.15}
+.t i{position:absolute;left:0;right:0;bottom:0;background:#000a;height:0}
+.t span{position:relative}
+.t b{display:block;font-size:10px;font-weight:600;opacity:.75}
+#tSerang{right:0;bottom:0;width:96px;height:96px;font-size:17px}
+#tSkill{right:108px;bottom:18px;width:72px;height:72px}
+#tUlti{right:88px;bottom:100px;width:84px;height:84px}
+#tUlti.siap{border-color:#8dffe0;box-shadow:0 0 22px #5fffd2;background:#14a08add}
+#tDash{right:8px;bottom:108px;width:64px;height:64px}
+#tLoncat{right:190px;bottom:4px;width:52px;height:52px;font-size:11px}
+#stik{position:fixed;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:2.5px solid #fffc;display:none;pointer-events:none;left:calc(92px + env(safe-area-inset-left));top:calc(100% - 92px);opacity:.85;background:#0d3b3a66}
+#stik.hidup{opacity:1}
+#stik div{position:absolute;left:33px;top:33px;width:44px;height:44px;border-radius:50%;background:#fffa}
+#mulai{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#06202a99;text-align:center}
+#mulai h1{margin:0;font-size:clamp(28px,6vmin,46px);font-weight:900;text-shadow:0 3px 12px #000a}
+#mulai p{margin:0;font-size:14px;font-weight:600;opacity:.9}
+.pilihan{display:flex;gap:16px}
+#mulai button{font:inherit;color:#fff;width:min(38vw,190px);padding:20px 10px;border-radius:14px;border:3px solid var(--w);background:color-mix(in srgb,var(--w) 32%,#06202a);cursor:pointer}
+#mulai button:hover,#mulai button:active{background:color-mix(in srgb,var(--w) 62%,#06202a)}
+#mulai button strong{display:block;font-size:26px;font-weight:900}
+#mulai button em{font-style:normal;font-size:13px;font-weight:600}
+#menu{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:none;gap:8px}
+#menu button{white-space:nowrap;font:700 12px system-ui,sans-serif;color:#fff;background:#0d3b3a99;border:1.5px solid #fffa;border-radius:16px;padding:9px 13px}
+.t.tekan{transform:scale(.92);background:#ffffff55}
+.t.lagi{border-color:#fff;box-shadow:0 0 18px #bfeaff;background:#2a8fc4dd}
+body[data-k=acha] .t{background:#12305a99}
+body[data-k=acha] #tUlti.siap{border-color:#cdefff;box-shadow:0 0 22px #7fd0ff;background:#2f86c8dd}
+body[data-k=acha] .angka.besar{color:#d8f2ff}
+#atas{transition:opacity .6s}
+#stack{position:absolute;right:122px;bottom:0;width:44px;display:flex;justify-content:space-between;pointer-events:none}
+#stack i{width:12px;height:12px;border-radius:50%;border:1.5px solid #fff;box-sizing:border-box;background:linear-gradient(0deg,#6bffda var(--isi,100%),#06201ecc 0)}
+@media (pointer:coarse){.t b{display:none}#stik{display:block}#menu{display:flex}#tombol{transform:scale(1.12);transform-origin:right bottom;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}#atas{font-size:12px;top:10px}}
+@media (pointer:coarse) and (orientation:portrait){#atas{top:64px}#total{top:58px}#tombol{transform:none;bottom:calc(34px + env(safe-area-inset-bottom))}#stik{top:calc(100% - 120px);left:76px}}
+</style></head><body>
+<div id="tirai"></div><div id="kilat"></div>
+<div id="mulai"><h1>Mode Training</h1><div class="pilihan">
+<button data-k="fael" style="--w:#2fbfa0"><strong>Fael</strong><em>Angin, dua pedang</em></button>
+<button data-k="acha" style="--w:#e46f9e"><strong>Acha</strong><em>Es, Frostbire</em></button></div><p>Pilih karakter buat mulai</p></div>
+<div id="menu"><button id="tJeda">GANTI KARAKTER</button><button id="tBisu">SUARA</button></div>
+<div id="atas"></div>
+<div id="total"></div>
+<div id="stik"><div></div></div>
+<div id="tombol">
+  <div class="t" id="tSerang"><i></i><span>SERANG<b>klik / tahan</b></span></div>
+  <div class="t" id="tSkill"><i></i><span>SKILL<b>E</b></span></div>
+  <div id="stack"><i></i><i></i><i></i></div>
+  <div class="t" id="tUlti"><i></i><span>ULTI<b>Q</b></span></div>
+  <div class="t" id="tDash"><i></i><span>DASH<b>klik kanan</b></span></div>
+  <div class="t" id="tLoncat"><i></i><span>LONCAT</span></div>
+</div>
+<script src="game.js?v=c58db19f"></script>
+</body></html>
