@@ -73,21 +73,20 @@ kbd{display:inline-block;padding:1px 7px;border:1px solid #ffd27a88;border-botto
 #barLaju{position:fixed;left:50%;bottom:30px;width:230px;transform:translateX(-50%);font-weight:800;font-size:12px;text-align:center;text-shadow:0 1px 3px #000}#barLaju .wadah{position:relative;height:8px;margin-top:4px}#laju{height:100%;background:#cfe6ff}#barLaju .wadah:after{content:'';position:absolute;left:26.7%;top:0;bottom:0;width:2px;background:#fff}
 #barLaju.maut #laju{background:#ffb52e}#barLaju .b{display:none}#barLaju.maut .b{display:inline;color:#ffcf5a}#barLaju.maut .a{display:none}
 #bidik.rks{border-color:#ff5a2a;width:26px;height:26px;margin:-15px 0 0 -15px}#bidik.leher{border:4px solid #ffb52e;width:34px;height:34px;margin:-21px 0 0 -21px;box-shadow:0 0 16px #ffb52e}
-.panah{position:fixed;transform:translate(-50%,-50%);text-align:center;font:800 13px system-ui;text-shadow:0 1px 4px #000;transition:opacity .2s}.panah i{display:block;width:0;height:0;margin:0 auto 2px;border:9px solid transparent;border-left:16px solid #ff5a2a;border-right:0}.panah.bahaya{color:#ff8a6a}
+.panah{position:fixed;transform:translate(-50%,-50%);text-align:center;font:800 13px system-ui;text-shadow:0 1px 4px #000;transition:opacity .2s}.panah svg{display:block}.panah.bahaya path:last-child{stroke:#ff6426;stroke-width:4}.panah.bahaya{color:#ff8a6a}
 .angka.kecil{font-size:17px;color:#ddd}
 #genggam{display:none;position:fixed;left:50%;bottom:20%;transform:translateX(-50%);width:360px;text-align:center;font:900 26px system-ui;text-shadow:0 2px 6px #000}#genggam kbd{font-size:24px;padding:3px 24px;animation:pencet .18s infinite alternate}@keyframes pencet{to{transform:translateY(4px)}}
 #genggam .wadah{height:16px;margin-top:10px}#tarikan{height:100%;background:#7ff0c8}#genggam .wadah.w2{height:5px;border-width:1px;margin-top:4px}#sisaG{height:100%;background:#ff5a2a}
 #barGas{display:flex;align-items:center;gap:8px;margin-top:7px}#barGas .wg{flex:1;height:8px;border:2px solid #fff;border-radius:3px;background:#10160acc;overflow:hidden}#gas{height:100%;background:#8fe9ff}#barGas.nyala #gas{background:#fff}#barGas.nyala .wg{box-shadow:0 0 14px #8fe9ff}#barGas.kosong #gas{background:#ff6a4a}
 #log{display:none}
 #mode{position:fixed;left:50%;top:64%;transform:translate(-50%,8px);display:flex;align-items:center;gap:20px;padding:12px 24px;border-radius:40px 40px 34px 34px;background:#14220ecc;border:3px solid #fffc;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}#mode.tampil{opacity:1;transform:translate(-50%,0)}#mode .ik{width:46px;height:46px}#mode i{width:2px;height:46px;background:#fff9}
+#merah{background:radial-gradient(ellipse at center,#0000 26%,#04080599 62%,#020403f2 100%)}#mati{background:#030604}
+#cincin{position:fixed;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;opacity:0;transition:opacity .35s;--gas:360deg;background:conic-gradient(#dff8ff var(--gas),#0b140a66 0);-webkit-mask:radial-gradient(circle,#0000 17px,#000 18px);mask:radial-gradient(circle,#0000 17px,#000 18px)}
+#cincin.isi{opacity:.9}#cincin.kosong{background:conic-gradient(#ff8a5a var(--gas),#0b140a66 0)}
 #fps{display:none!important}</style></head><body>
 <div id="tepi"></div><canvas id="dedaunan"></canvas><div id="merah"></div>
 <div id="hud">
-  <canvas id="peta" width="150" height="150"></canvas>
-  <div id="gel"><div id="judulGel"></div></div>
-  <div id="barPemain"><div id="nyawa"></div><div class="wadah"><div id="hpPemain"></div></div></div>
-  <div id="combo"><div id="comboN">x2</div><div class="sisa"><div id="comboSisa"></div></div></div>
-  <div id="barLaju"><div class="wadah"><div id="laju"></div></div><div id="barGas"><div class="wg"><div id="gas"></div></div></div></div>
+  <div id="cincin"></div>
   <div id="bidik"></div>
   <div id="genggam"><kbd>SPASI</kbd><div class="wadah"><div id="tarikan"></div></div><div class="wadah w2"><div id="sisaG"></div></div></div>
 </div>
@@ -95,7 +94,7 @@ kbd{display:inline-block;padding:1px 7px;border:1px solid #ffd27a88;border-botto
 <div id="buka"><h1>GIANT<br>SLAYER</h1><div class="mulai">MAIN</div></div>
 <div id="jeda"><h2>JEDA</h2><p><kbd>Klik kiri</kbd> <kbd>Klik kanan</kbd> kait &nbsp; <kbd>Spasi</kbd> gas</p></div>
 <div id="selesai"></div><div id="log"></div>
-<script>{const s=document.createElement('script');s.src=(matchMedia('(pointer:coarse)').matches?'hp':'pc')+'.js?v=my2z5q3l';document.body.append(s);
+<script>{const s=document.createElement('script');s.src=(matchMedia('(pointer:coarse)').matches?'hp':'pc')+'.js?v=my6j1i4c';document.body.append(s);
 // tombol Keluar punya web cuma nongol waktu menu / jeda / selesai, biar tidak nutupin bar nyawa
 let l=null;if(parent!==window)setInterval(()=>{const b=['buka','jeda','selesai'].some(i=>getComputedStyle(document.getElementById(i)).display!=='none');if(b!==l)parent.postMessage((l=b)?'menu-tutup':'menu-buka','*')},200)}</script>
 </body></html>
