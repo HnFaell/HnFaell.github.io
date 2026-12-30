@@ -325,9 +325,20 @@ function analyze(s){
  r=legal(s).map(x=>({x,v:Math.max(-3000,Math.min(3000,-nega(play(s,x),2,-1e9,1e9)))})).sort((a,b)=>b.v-a.v);
  cache.set(k,r);return r;}
 const sama=(a,b)=>a.f===b.f&&a.t===b.t&&(a.pr||'')===(b.pr||'');
+/* skakmat paksa: tiap langkah harus skak dan semua jawaban lawan berujung mat. n = sisa langkah penyerang */
+let jatah=0;
+const matSkak=(s,n)=>legal(s).some(m=>matPaksa(s,m,n));
+function matPaksa(s,m,n){
+ if(--jatah<0)return false;const p=play(s,m);if(!inCheck(p))return false;
+ const j=legal(p);return!j.length||(n>1&&j.every(y=>matSkak(play(p,y),n-1)));}
 function grade(s,m){
  const r=analyze(s),me_=r.find(y=>sama(y.x,m));
  if(!me_||r.length<2)return'best';
+ /* analyze cuma 3 langkah ke depan: korban yang pasti mat jangan dikira blunder */
+ if(me_.v<3000&&(jatah=4000,matPaksa(s,m,4))){
+  me_.v=3000;r.sort((a,b)=>b.v-a.v);
+  const u=up(s.b[m.f]),dapat=s.b[m.t]?PV[up(s.b[m.t])]:0;
+  return u!=='P'&&u!=='K'&&PV[u]-dapat>=2&&hang(play(s,m).b,m.t)?'!!':r[1].v<700&&!(s.b[m.t]&&hang(s.b,m.t))?'!':'best';}
  const best_=r[0].v,loss=best_-me_.v;
  if((loss>=300&&best_>-700&&me_.v<700)||(me_.v<=-3000&&best_>-3000))return'??';
  if(loss<=15&&best_<700&&me_.v>=-60){
